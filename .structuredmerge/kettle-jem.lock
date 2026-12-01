@@ -2,7 +2,7 @@
 version: 1
 template_state:
   version: 7.1.45
-  applied_at: '2026-11-30'
+  applied_at: '2026-12-01'
   changelog_replay:
     last_entry_key: kettle-jem-template-20261025-001
     last_entry_date: '2026-10-25'
@@ -67,8 +67,8 @@ template_state:
     ".github/workflows/license-eye.yml.example": 879a5e6baf41fae1b2e1a44591a632f56e426992988499956cb7636820b3fb99
     ".github/workflows/locked_deps.yml.example": 8c062f635a8e2eac7919156e90625cd38751a6f97dc32245490b196d60a5fa47
     ".github/workflows/opencollective.yml.example": 89966cd1370a1e2fd9a20659d86b7aefd084cd9f6d851011861a44e206678a86
-    ".github/workflows/perf-comment.yml.example": 2661e61215d3449282f27f64097f000bd79cb245755cf5995c8c9da2364ad88b
-    ".github/workflows/perf.yml.example": a1c07f47c3815bd1adad8e00ce183e544e7c719180935c1f2cb8a2bd89473174
+    ".github/workflows/perf-comment.yml.example": 770a248af28a9be54fda37de09046ffe65f4134018870f60d28a04426cd92a4f
+    ".github/workflows/perf.yml.example": e533d6ee24b4a766282263228ecce1a7e4e1d408f8c23bef09ba93b6fae2f03c
     ".github/workflows/ruby-2.3.yml.example": dda62f7d99cb5d6f72d5644df7880fab8d6138cb1b75e9f5825af05d57de2c4e
     ".github/workflows/ruby-2.4.yml.example": ce793d999cae95fc559a35d2d4987d7b311bacb7a20b5448b83754adb11f6e83
     ".github/workflows/ruby-2.5.yml.example": 1306d74dadd0666a002f175c0ed65324b76e9c56fff35d9609634db700f4ac5e
@@ -220,322 +220,322 @@ files:
     recipe: template_source_application_aiignore
     action: write
     dest_sha256: 48a5dfdd93afd1a15fdce39cc28ca9920263f00018b0968ab031fa744521e5ce
-    input_fingerprint: f83f111a9804ec17aa2a5081b46eab40dcd3ea405132e23680b37623be7314a8
+    input_fingerprint: 3414ef73b565603de664fd50b0a2d61d8667bc3f6c99ab85a7245e5d905c9444
     template_sources:
     - ".aiignore.example"
   ".config/mise/env.sh":
     recipe: template_source_application_config_mise_env_sh
     action: write
     dest_sha256: aeea5a2ab489ba6e5467ae8de6e386ec8c8fe4ff31a044e69d0cd6a092dd6654
-    input_fingerprint: 9809486ef715a393c633d50863dc9b417f649d0926ffa77947a2e0f71edf38ed
+    input_fingerprint: 7a78a8bb26ae8de7030d8ad2a0e1355292c3638233a74e0ace6a345609dd030f
     template_sources:
     - ".config/mise/env.sh"
   ".devcontainer/apt-install/devcontainer-feature.json":
     recipe: template_source_application_devcontainer_apt_install_devcontainer_feature_json
     action: write
     dest_sha256: 92331ce7255f1a35af99eaa616b180ef2672d9ccc2803f8d65ff69c238d72acd
-    input_fingerprint: 8a2dd99b03f98053945951c6ab4b877ad4e95753669d5663d75d60ca98b529f0
+    input_fingerprint: 13985ebfc53973035a2ffd0e45e5c00fc2d9436615c61ca0b10e5f467b1c9888
     template_sources:
     - ".devcontainer/apt-install/devcontainer-feature.json.example"
   ".devcontainer/apt-install/install.sh":
     recipe: template_source_application_devcontainer_apt_install_install_sh
     action: write
     dest_sha256: b61e020b60ca172bb7b658e63c9cd4342e49bda0531a6b19b36475e515ad20b0
-    input_fingerprint: 3e986f07b3e5e729554b144bc544d38d63721b3ab792a4913304646a2721bed4
+    input_fingerprint: 057e83d961a2bd78ed8b6e2d879c2ce0b15a035c0065f70f890065497956ba5e
     template_sources:
     - ".devcontainer/apt-install/install.sh.example"
   ".devcontainer/devcontainer.json":
     recipe: template_source_application_devcontainer_devcontainer_json
     action: write
     dest_sha256: 4a80d471379b9720cc65cc89543cbbc0a7be87b188a818160296577c4e87606f
-    input_fingerprint: ada28a2295c2cdb7ecea6f0bdac47e5099539e6e87f5134048883727792c67f4
+    input_fingerprint: 31eed0bb96a7ccaf2f4f2069f234a95cf704e389abeb6c1a7e0ece2380af8532
     template_sources:
     - ".devcontainer/devcontainer.json.example"
   ".devcontainer/scripts/setup-tree-sitter.sh":
     recipe: template_source_application_devcontainer_scripts_setup_tree_sitter_sh
     action: write
     dest_sha256: c34f48d7bac8561fb780c4c7a81cec5004c3ac0edc11f229799ec9a4e3eccd54
-    input_fingerprint: 68a16a4e0c43e53bd7ac911c2a44ed04c69af3dd0fabadefc18e5d4f2471f332
+    input_fingerprint: 5a79c39fdb6978e8b6d0ee3b359ce914817143d0a669e413a3c1ddca52eb0474
     template_sources:
     - ".devcontainer/scripts/setup-tree-sitter.sh.example"
   ".env.local.example":
     recipe: template_source_application_env_local_example
     action: write
     dest_sha256: 3920d05e629a1b176090216317784e62ece31d3d3accd4bf75c9a68bb0452dbf
-    input_fingerprint: da713a10544abf0bf243c46abce412cbe4a3b0a8d2d5e4633b1dbdd304293e92
+    input_fingerprint: cf64dff8df0fdcd93a83024f8e12afb5a7b0f4f58e2194b94bc77f561da57e50
     template_sources:
     - ".env.local.example"
   ".envrc":
     recipe: template_source_application_envrc
     action: write
     dest_sha256: b7232f4bae0fb399cc9c9cdc4a5eb694bd69623aeeadcbab18c9990e443040a1
-    input_fingerprint: 1d28dcf87831c3ffce9841d34edcb1d53d2552efd718010457054757d06cc8e7
+    input_fingerprint: c1ef52375a306dd432a36d705a51bedf61833ad3a78d083b81aa8020692a4242
     template_sources:
     - ".envrc.example"
   ".gemrc":
     recipe: template_source_application_gemrc
     action: write
     dest_sha256: 77b1c36ae6f91bedf08b99e662a971b02f7e66e0d65267805d068d30ff118aba
-    input_fingerprint: 1832aded538e544358ed68cbab7840f5a3717058cb45c255c85295f5ac6fd034
+    input_fingerprint: c981248e5fd7111738bb96d46ae63a0ed190cf14d3dba160df544ebf33f9ba48
     template_sources:
     - ".gemrc.example"
   ".git-hooks/commit-msg":
     recipe: template_source_application_git_hooks_commit_msg
     action: write
     dest_sha256: 625cd93f4b912f4b5905dbe2a396b796bfbd2569a136f5ee54e742100e3dccd9
-    input_fingerprint: 067005ce88746e0291e0980b9649e3cd5c75e2e0538ec89675f329e799dd5fd2
+    input_fingerprint: 45b3d66ee0602fcb438b1643559be8885f874b8b420459248dc9036c0b846144
     template_sources:
     - ".git-hooks/commit-msg.example"
   ".git-hooks/commit-subjects-goalie.txt":
     recipe: template_source_application_git_hooks_commit_subjects_goalie_txt
     action: write
     dest_sha256: 6623026495c513a1efa2941d40fe06ecb5cfb861c0f8ec978d20f9bbdbb4fc17
-    input_fingerprint: 62c25a37db17980977c464edcc412c648581f8c77a58ec1a1d4e5d23cb5e1f6c
+    input_fingerprint: 5a9417665ee9cbe6398aed4c1b7c8abc8d7bbe8e0d732b6f2a6820f00ca4f34f
     template_sources:
     - ".git-hooks/commit-subjects-goalie.txt.example"
   ".git-hooks/footer-template.erb.txt":
     recipe: template_source_application_git_hooks_footer_template_erb_txt
     action: write
     dest_sha256: 427813ed49436ec75c0ddd0a83f59199ce12006968071718b11b8b6473152c58
-    input_fingerprint: 31e1b57460c566af771ea03ae61b13824a8eb6ba8ab0552cd7e1c0038bf0c4e7
+    input_fingerprint: ff4103f1cd956464d7dac63c35a92c67041602ca1b82518d6615f8d25d62fa82
     template_sources:
     - ".git-hooks/footer-template.erb.txt.example"
   ".git-hooks/prepare-commit-msg":
     recipe: template_source_application_git_hooks_prepare_commit_msg
     action: write
     dest_sha256: a18692a36cc8abc9033524b45fdee1a18aeba6717dd81cdfb243e94b5de8b48e
-    input_fingerprint: bdbf07cd4f0ed6e7a91a8416cd7a1ee55021747dd248fc06298192d5701fd6b6
+    input_fingerprint: 9389967365c9d5123e5db7f482bc04f16856df5c02ff39bca1f1a64d3fe0c065
     template_sources:
     - ".git-hooks/prepare-commit-msg.example"
   ".github/.codecov.yml":
     recipe: template_source_application_github_codecov_yml
     action: write
     dest_sha256: d6ef3208a90eca74f79d8ff4e5ae21a915562b075cb17978b1eaadc231dd4e85
-    input_fingerprint: 67e94452731174a3ce04b31062043eef47637682720592eeea0bf7df367b7bf9
+    input_fingerprint: 68efb220929e75f6cc4ff8131513c64db87b1f12b3da57caee8d8424a27c27b9
     template_sources:
     - ".github/.codecov.yml.example"
   ".github/FUNDING.yml":
     recipe: template_source_application_github_FUNDING_yml
     action: write
     dest_sha256: dd63555749afb789a3c330939564f9f6a77a73208614ed64c1c2426f0a41b8bb
-    input_fingerprint: d48a09c5ccb93b12296707cf8b6deeaed813c1194598f08f20d13f72cd2ea269
+    input_fingerprint: 3da928d326300a6d9be6af06b67f99badfc51d3afbabb7244b319c57ad8f303e
     template_sources:
     - ".github/FUNDING.yml.example"
   ".github/copilot_instructions.md":
     recipe: template_source_application_github_copilot_instructions_md
     action: write
     dest_sha256: f5c5791df013e89e170fd436379b14e251d0ff4cb6b330a6d961e80c9071f2d3
-    input_fingerprint: 02f92d1f784c6eac0a858c45fea34767a451779af97e26971b989fdc0e308693
+    input_fingerprint: 669e34ec3680e26d15fde5652ab690abb018473f0ba8e8a2dda63f82bf72d88b
     template_sources:
     - ".github/copilot_instructions.md.example"
   ".github/dependabot.yml":
     recipe: template_source_application_github_dependabot_yml
     action: write
     dest_sha256: db84d1c13f64100d2f48212c022f0d985e9061ca76c36d82e7057fd845ecd528
-    input_fingerprint: b25ebbc3c71baf02004248d69edd3534c9539fa3fd5e60a26c740600e9bbfcd1
+    input_fingerprint: 8ec080178a9a9d98725bd95d1ea9eac7e664103477124981a8e28da3dad6b044
     template_sources:
     - ".github/dependabot.yml.example"
   ".github/workflows/auto-assign.yml":
     recipe: template_source_application_github_workflows_auto_assign_yml
     action: write
     dest_sha256: 2073e2364e1020a98ee00d714ea737e25205047cdf78a8e9df75f46fb31e7cd5
-    input_fingerprint: ac7a4e1af7398829d97e31c6400814b8dddbfd63646cfabe16e79ef48fa2a76a
+    input_fingerprint: 85527088f296a9d4b9ec137353267380fc5c2d316340a2aa7789ede031dd77e3
     template_sources:
     - ".github/workflows/auto-assign.yml.example"
   ".github/workflows/coverage.yml":
     recipe: template_source_application_github_workflows_coverage_yml
     action: write
     dest_sha256: b0181a2648f6acd295f462fa89926d4b2ddfff7060499dcd5fde84b692ca3eea
-    input_fingerprint: edc8f49da487ea0552595cd920574fd71acabc642a5a635c8293891b12bbe7c9
+    input_fingerprint: bad72c8b047eb2b6ca4d44969579bdfb4d5d7ee321b426a59de677f307cd3dc2
     template_sources:
     - ".github/workflows/coverage.yml.example"
   ".github/workflows/current.yml":
     recipe: template_source_application_github_workflows_current_yml
     action: write
     dest_sha256: 33da967b2975080fd80483d0c4137a2cee99a9ffa4a999087ea7baab50b86e98
-    input_fingerprint: a4f6c07183ade725aa729d87943d550a6a8286f0bdbce70ce204b03748f8b217
+    input_fingerprint: 4da6e9158cc67ff71059fdced0f25fc33cb1a79ddf60cffa0c42fde907b65505
     template_sources:
     - ".github/workflows/current.yml.example"
   ".github/workflows/dep-heads.yml":
     recipe: template_source_application_github_workflows_dep_heads_yml
     action: write
     dest_sha256: 2284df18f83676cd886ad3069dc318dfec0fec8733a59be9d6422d5d5de239a2
-    input_fingerprint: d3351145166dfe357078a0b490e03f4751867d94b336deaa4f44f7ebfd7378b2
+    input_fingerprint: fec991fb02d592972e32bd7020f371af3d2ac3f35c7feb09b68d911e24a9f9dd
     template_sources:
     - ".github/workflows/dep-heads.yml.example"
   ".github/workflows/dependency-review.yml":
     recipe: template_source_application_github_workflows_dependency_review_yml
     action: write
     dest_sha256: a9dab5b6e06866f1eee6374949d73a8fc1e7edb91647eeb6c69abea517a68ae4
-    input_fingerprint: 8a12194fdb60252e99ad28a5014d5af2f910f31b32b302045559fc2864a71ca1
+    input_fingerprint: 0af44b8085d183808d21a627b9d30cf51983b458fa214f6397f915fb57479b28
     template_sources:
     - ".github/workflows/dependency-review.yml.example"
   ".github/workflows/heads.yml":
     recipe: template_source_application_github_workflows_heads_yml
     action: write
     dest_sha256: dbc4d6448b746ff89d5bb1ff80c7b35175d0c13983cd713b49f56a01f601d021
-    input_fingerprint: 72baf3f9fbad42da3fab4c8077922a4ab250d81ee0eec463be420107f09a57be
+    input_fingerprint: c14f6a68d1033f54da22e53e3e819cdae1e700b4f89bf549515bd8dc5bdc193e
     template_sources:
     - ".github/workflows/heads.yml.example"
   ".github/workflows/jruby-10.0.yml":
     recipe: template_source_application_github_workflows_jruby_10_0_yml
     action: write
     dest_sha256: 6118b817fb42baffa98213c91002e22b50d1953535742936f7f020ebb11600c1
-    input_fingerprint: 6f2ac1fe4b230a2fad0807860bcf6a2942ae1872b7d0f2fae5e8b192644dba54
+    input_fingerprint: ee1a7f747bd5e905b316de6d1df80807d9f967433e963674b007ec95bc86b19c
     template_sources:
     - ".github/workflows/jruby-10.0.yml.example"
   ".github/workflows/jruby.yml":
     recipe: template_source_application_github_workflows_jruby_yml
     action: write
     dest_sha256: e95f49efb5969d7d824202e33a6c3b51ac61e985d1b84cbe1acf8cf1c11cc161
-    input_fingerprint: fdd1d513a4b0d94938145f81f2344df6926e308a7509840f3d61b125e6b17229
+    input_fingerprint: 2710bfff91d2180c87eb7a0fc6c746aef4b0a8ea6e9e419579744e27a51066ba
     template_sources:
     - ".github/workflows/jruby.yml.example"
   ".github/workflows/locked_deps.yml":
     recipe: template_source_application_github_workflows_locked_deps_yml
     action: write
     dest_sha256: e4fcb90d229be92be58aa340f6919dd159401e2b980238079a9dde3ecfe1075b
-    input_fingerprint: 5d8675292bf7a2cc225e656c251299c3367dad7108a10c8b3036e2e85a098660
+    input_fingerprint: 1af90f7d62add275c11986768bd9ead852e0f1c63bea57dc160c5b505e020f82
     template_sources:
     - ".github/workflows/locked_deps.yml.example"
   ".github/workflows/opencollective.yml":
     recipe: template_source_application_github_workflows_opencollective_yml
     action: write
     dest_sha256: 9aa5b8b227f56589fd79b2a643d17c7892613c2a4b5123037203e9c6bc06996a
-    input_fingerprint: 62ca515a07d8b1daaf1a7130a0249a32da3f080e13a8e30f1e668e2a0051ebfc
+    input_fingerprint: fd6a558d96347415e4bf27a43591a47d6eec7baf63fa9ee785e00b172051962c
     template_sources:
     - ".github/workflows/opencollective.yml.example"
   ".github/workflows/ruby-3.2.yml":
     recipe: template_source_application_github_workflows_ruby_3_2_yml
     action: write
     dest_sha256: b88fc3933a1d1059995fbcf5eceacfd7f9e995623ffb1c9af54a23a6a7044212
-    input_fingerprint: d28cf3af6622468b02bbaf731d13ba7eec37e0531e5a31721a3d12959f9f6dc1
+    input_fingerprint: a1c09de859ea793612c384b034d5c984b2f7d2a1cab3c82e65f51ff9be8a3859
     template_sources:
     - ".github/workflows/ruby-3.2.yml.example"
   ".github/workflows/ruby-3.3.yml":
     recipe: template_source_application_github_workflows_ruby_3_3_yml
     action: write
     dest_sha256: a5a0d1979840e3c8cb64c4c531cf9b796496bcc25def18b2893fd3a21ce7d659
-    input_fingerprint: 5617f6a71f89f5ab2b39d3832f4c942363aece4bac3addfb37d7e4a85b96ea7d
+    input_fingerprint: 573f06a276ca13281bc91561d81c8709b2b857deda45b93a75b6ad58c061a8ff
     template_sources:
     - ".github/workflows/ruby-3.3.yml.example"
   ".github/workflows/ruby-3.4.yml":
     recipe: template_source_application_github_workflows_ruby_3_4_yml
     action: write
     dest_sha256: b5a4f5133c467dd9369f182ff3d4eb4d54d15f020a286036618a0cd576e72b0b
-    input_fingerprint: ff6c60275e62ac760b6406efd233fa5595923b69fa135ad6763c00d1d42d56c0
+    input_fingerprint: 77dd1fa0b01f5305666d4e00633df0a236590b4471ed15172e58cef24e8cc260
     template_sources:
     - ".github/workflows/ruby-3.4.yml.example"
   ".github/workflows/style.yml":
     recipe: template_source_application_github_workflows_style_yml
     action: write
     dest_sha256: 3db15346a1eb4d6b3f16bf9673da689545c7ec1d97210e82a422f58d12414eb8
-    input_fingerprint: 2b80d9a19fca1205068809a0580a1994e9d6d492385d7cee320b1bb9ba2ab9ee
+    input_fingerprint: 95a4d7388a7a815091c4cefa1252ea56b3cf483a8193e405e7bfb310e1064cd9
     template_sources:
     - ".github/workflows/style.yml.example"
   ".github/workflows/templating.yml":
     recipe: template_source_application_github_workflows_templating_yml
     action: write
     dest_sha256: 8dd1c2e558679d54d87842b28be53d12b2bca50eab2e68d3a5631e60801acda9
-    input_fingerprint: 95f659d7ce3480f4068274a3f51ebeebba4716770712416585d0b01ae20292f0
+    input_fingerprint: 929a6c2ba7693529137bb324d9bbfdd2447832b1f785e6ed56d40049525dc387
     template_sources:
     - ".github/workflows/templating.yml.example"
   ".github/workflows/truffle.yml":
     recipe: template_source_application_github_workflows_truffle_yml
     action: write
     dest_sha256: a1fe7a9f30252d9ad2920a7de26c0cafbd26e25edb575bfdc02b1b33d0ce1ee1
-    input_fingerprint: 9c88d9765f6c4f4e0d824d33f753dda82986b341a0b95bbb512615a635b4bc3b
+    input_fingerprint: 6d7b761c2f151ea6fac73154eb39f8342f9df0ae96377cb0161fb88045fe18be
     template_sources:
     - ".github/workflows/truffle.yml.example"
   ".github/workflows/truffleruby-33.0.yml":
     recipe: template_source_application_github_workflows_truffleruby_33_0_yml
     action: write
     dest_sha256: 39410176c3bae073bb7ad4ac9ba894348f379d999a5c766e21947f8657311345
-    input_fingerprint: b5b41adceed59a9dddc3f458bcbe8cacd5b048836f58d3ab554c91039fdede83
+    input_fingerprint: 00ccd3e8a7c1e6a2876315b80f861fe020a4cbd9bad3243f73f6b6b7627999d8
     template_sources:
     - ".github/workflows/truffleruby-33.0.yml.example"
   ".github/workflows/unlocked_deps.yml":
     recipe: template_source_application_github_workflows_unlocked_deps_yml
     action: write
     dest_sha256: 11f185f5783a2be6512566b2e0c37607eb347eddbcebb77bccded35871f3e7ec
-    input_fingerprint: 68d4a7079a5f4cba69f3ed053e59d8a6af78846f04bdfc4241f7255afff7ba9a
+    input_fingerprint: 59da918fcb9a2b51e06b2cf8ce759760f1547d81ca5637f9cb721435e52997f6
     template_sources:
     - ".github/workflows/unlocked_deps.yml.example"
   ".gitignore":
     recipe: template_source_application_gitignore
     action: write
     dest_sha256: c15b9dca3951972fa683edb53a3082a77def1735a81c14e2b3be9d739cd8b8ae
-    input_fingerprint: cee5b5d5a88e2396711cab435ac6a897a4cecd0d68bbc5f49295fdf1fde31f1a
+    input_fingerprint: aaa83a7296b79f7aefa482bc29a31afe84293366722ae04e8288f0dde63bd005
     template_sources:
     - ".gitignore.example"
   ".gitlab-ci.yml":
     recipe: template_source_application_gitlab_ci_yml
     action: write
     dest_sha256: ef64afa9855ebb59bbc87446fa9533238d3ce180966ceb19649a7f165715b92b
-    input_fingerprint: 9908b896ded90f4ad5dea7ef48375e3220cc0865d11919da904de7a4e627355d
+    input_fingerprint: 537a63f53e72c41a0aa75897892c36650b7df2d6ecab2fe368ed26570723e115
     template_sources:
     - ".gitlab-ci.yml.example"
   ".idea/.gitignore":
     recipe: template_source_application_idea_gitignore
     action: write
     dest_sha256: b44a5aa16bf9fe5635558af347454b05a76d600084308a9f43d4d0b54789ecab
-    input_fingerprint: 200de4354c409b8abe0c4d710fd0c1c9365b6b637dd3c227511cf1c760b8b9c2
+    input_fingerprint: 18a97f75d00fe6cd628c4eed3bfa16f63c65738632fac50629bffc883d1c544a
     template_sources:
     - ".idea/.gitignore.example"
   ".opencollective.yml":
     recipe: template_source_application_opencollective_yml
     action: write
     dest_sha256: ee3d6810230a116b7ce18fc35f07c50498335a2839eda874f7d9cf39fb721cf5
-    input_fingerprint: aa57d8cecb238c1c03a734580f632a5c1d6c255cd2cc9976192fa957c8cf14ba
+    input_fingerprint: da482d554f40cda31e4cde42a0137a15dfc0e9fc920384eb5d374f7890703d6f
     template_sources:
     - ".opencollective.yml.example"
   ".qlty/qlty.toml":
     recipe: template_source_application_qlty_qlty_toml
     action: write
     dest_sha256: 38abdf6ffce9c76d69ba0085813abc48536dd2031fd15c25a9f1fd3b86716b32
-    input_fingerprint: eaa02a66f2051657896acaee85e6a23a56e71fb2cd4e071797e01c04df68792c
+    input_fingerprint: e2dd6c181acb210740d9a78eec37aa61b0adcb9cea73787d42672277fb03d161
     template_sources:
     - ".qlty/qlty.toml.example"
   ".rspec":
     recipe: template_source_application_rspec
     action: write
     dest_sha256: 87c2b075fb76dcaeb07357fa307dded4e98924ce56aa39dc769736e15d0b6ef8
-    input_fingerprint: 901d58f570de783d6573a886999252cb6f46b14d06c58467bd06de059947e3c3
+    input_fingerprint: df09a8add4ec7a6a4053ac6ff17f45bea99860994ee0d1cca8ce41e3d47d3cfe
     template_sources:
     - ".rspec.example"
   ".rubocop":
     recipe: template_source_application_rubocop
     action: write
     dest_sha256: 591e4b45430e85b0dd460cc11c70650912fa2734988420b934109d06a749344f
-    input_fingerprint: c7f8ee1c93577bad68556641ae7d6c06ad5a1c5c7d3b4a319bb73fcf26f85d56
+    input_fingerprint: 2543321010f82d9bd4ab4a66127d96e92c891cc61a28d91d4c70679298a11e0b
     template_sources:
     - ".rubocop.example"
   ".rubocop.yml":
     recipe: template_source_application_rubocop_yml
     action: write
     dest_sha256: 596ecbf4ca9848a560ccae4d603f20d7b2c3f9b7a9e42e31cdc84a1ba8676213
-    input_fingerprint: 21380cc8b61f8150573ca02a2a0971f6ef90aa254e778eb531688c615f2bce89
+    input_fingerprint: 30e978a49838057ac823d6799d11065f067d81a50cdbbadb5a83c2b10a17125c
     template_sources:
     - ".rubocop.yml.example"
   ".rubocop_rspec.yml":
     recipe: template_source_application_rubocop_rspec_yml
     action: write
     dest_sha256: fe4ba87164582121e24c943f5d6bc5acab4abd5618c3164857740cb3d379006a
-    input_fingerprint: 664f0d4df7676314c18cbb9af34567e6be0224f288be04056f40f899fa66671d
+    input_fingerprint: 2ccdb2ccce6fd3dbcb6cc5dedd233ae224285ece0df8169ce21ab11df684ff04
     template_sources:
     - ".rubocop_rspec.yml.example"
   ".simplecov":
     recipe: template_source_application_simplecov
     action: write
     dest_sha256: abd713f5aa6941a93bf7a414c2371915b35ff4970d82999249bbd8250a0d3fa8
-    input_fingerprint: 73cbc01a7132f7f9221658b1f4b6c245eab238bea68959a5d03916378bff33fe
+    input_fingerprint: d4b04ebef37521ee139a9663caafd1b9b083833abfd2d168d3e8ade00856356e
     template_sources:
     - ".simplecov.example"
   ".structuredmerge/git-drivers.toml":
     recipe: template_source_application_structuredmerge_git_drivers_toml
     action: write
     dest_sha256: 9d241a44c9edffcdbd3da018fa188a238089c3d1635040924df594a6929a4f97
-    input_fingerprint: 7621caceb8573f97e1901bd12164bca064d5334e4ddd655dd83b28896785eb0f
+    input_fingerprint: 5fdc129d3a8643b7e5ec219f14d3077761450fb593450aa26a834d2f26d6c196
     template_sources:
     - ".structuredmerge/git-drivers.toml.example"
   ".structuredmerge/kettle-jem.yml":
@@ -549,35 +549,35 @@ files:
     recipe: template_source_application_yard_lint_yml
     action: write
     dest_sha256: 90def46867c9436b4e177c47d91fc8165f4602e335715aecc39f5587ae20b55b
-    input_fingerprint: 890422d3ff6c29e3542ed774eff291c5514751c53debfe8b1b8575364938697f
+    input_fingerprint: 00a16f27c0e904482e5bd329322c7b7e8d4c284dcbb95d049079fa89e187efeb
     template_sources:
     - ".yard-lint.yml.example"
   ".yardignore":
     recipe: template_source_application_yardignore
     action: write
     dest_sha256: 821f453c609df7d46145d675424b39dfbe6dfdca8edac5f367b85fff48502455
-    input_fingerprint: 9cef5e0e62987d9c6d5398d142bd38baa8fa8470d8bf390d8291af3094332fb1
+    input_fingerprint: a9333fdea35914348bf979de9c1f72c567194626acf87c09be0c2ee0e8c6dcca
     template_sources:
     - ".yardignore.example"
   ".yardopts":
     recipe: template_source_application_yardopts
     action: write
     dest_sha256: 6fd6f2701713096a8a9ea095c213bbc68eeef37797c4754d97837e3229a3a5f6
-    input_fingerprint: 27f4e7ad2d8a264d4b863fd7ea8dcaa9d87514526be15c0535c686e58d343bf2
+    input_fingerprint: 7c8c7f1c5bd4a7dcc2c61a4cbc11e687f992aed70baa9d738a70c29e6667a17f
     template_sources:
     - ".yardopts.example"
   AGENTS.md:
     recipe: template_source_application_AGENTS_md
     action: write
     dest_sha256: e1b8f9093fd53098a65ae181f5c0726c2033cdb7dcfb3cea1858770727fe8980
-    input_fingerprint: 8a2dc885cf85efccee98ed9624b6f95ebf623c009d8550eae23b3fa8be67c19e
+    input_fingerprint: 2fbe3630d2743e56b35110df57072e7597940f8d17636cfb5b93928f24fd93ca
     template_sources:
     - AGENTS.md.example
   AGPL-3.0-only.md:
     recipe: template_source_application_AGPL_3_0_only_md
     action: write
     dest_sha256: d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee
-    input_fingerprint: e2f9d86fc019c0bae9ca2efa0094c850b90585fd1c1c04f1f19ed299fe8d7c20
+    input_fingerprint: 70f94cd59900f349010f9c9c0d37387a50935f7a68ba3ea8f2d791a8aff9c9b7
     template_sources:
     - AGPL-3.0-only.md.example
   Appraisal.root.gemfile:
@@ -591,224 +591,224 @@ files:
     recipe: template_source_application_Appraisals
     action: write
     dest_sha256: f42eda43bea220a9898126acadfe902aacf8179ce5149528c7ccf61165bc3abb
-    input_fingerprint: 78dd5b4e3dc6b3746f39221729f6bb78d333bc036b6ad2684c06237a8087de83
+    input_fingerprint: d8edf9aa1c41499a88f8c502f17ab277d4b753b27aef336653687f1c016fc82e
     template_sources:
     - Appraisals.example
   CHANGELOG.md:
     recipe: template_source_application_CHANGELOG_md
     action: write
     dest_sha256: 941de77d781c580d1cc134589c6df0eed2dddecfd6489eff4fd6cb209f7f5624
-    input_fingerprint: cbdabe9fee9282df96d8375433bc54f5c7783b7e9dab93cfbe05f988ff49d5c8
+    input_fingerprint: 27271cf61afd86af8c4d7532805eba46a9763becbbb2c135ff562c05ccd364d2
     template_sources:
     - CHANGELOG.md.example
   CITATION.cff:
     recipe: template_source_application_CITATION_cff
     action: write
     dest_sha256: cfd7677210d22513da8d54bf4d13a018edfd3d7d4bc2571b2bc964208c9ce4b4
-    input_fingerprint: 61e2b4310fc48b4520fb0cd458ba125d3198b4fce01a3788a5a369e80b8c26eb
+    input_fingerprint: 11c38809830dcb8da8e045994cc9755c4ba25c1f27975aedf7241893e77a8f12
     template_sources:
     - CITATION.cff.example
   CODE_OF_CONDUCT.md:
     recipe: template_source_application_CODE_OF_CONDUCT_md
     action: write
     dest_sha256: f1ad532f1860f73ef774c6b27a26d41f4bc1cb8813034f5957487766ebb0986b
-    input_fingerprint: d18fb918e4d2d5476cf1559f369bce7753e5ee12c237849ead33dfc7b6862d5e
+    input_fingerprint: f1010d6eabf7f820a1fab3b7a63f8db050fdc723c176988046e1fd80cc0ca394
     template_sources:
     - CODE_OF_CONDUCT.md.example
   CONTRIBUTING.md:
     recipe: template_source_application_CONTRIBUTING_md
     action: write
     dest_sha256: 2a8ef7debea40615952444303d0278d5e8aea5cbc687a2ecfe6096b1d56c4a31
-    input_fingerprint: 9c59e2611174cb63f30795a8e7d156ba932534406962e768bbd13a4a243c4592
+    input_fingerprint: 5a70a19ddf4f579e42590832658278c5958b5d08b4cd11eb739161e5b9c2ef0e
     template_sources:
     - CONTRIBUTING.md.example
   FUNDING.md:
     recipe: template_source_application_FUNDING_md
     action: write
     dest_sha256: 84e27fef04b3a49e98a73d7cf57dac73204aaf2e075002acc7a42f56e6b5d6b1
-    input_fingerprint: 83c90f6eb5372479909737d71634f7a943cfb082a4c2ab85793c66863a413888
+    input_fingerprint: 6b7ebe8565e3ed24ce3f7929cfe71a1d3041bc1b54b6070e14276d091e744db7
     template_sources:
     - FUNDING.md.example
   Gemfile:
     recipe: template_source_application_Gemfile
     action: write
     dest_sha256: b417be5b7414c6f202b6f51eb59bd92bbd8e2b65604be7f11be7a38d52e9ac78
-    input_fingerprint: d01012177d8e29bfb9192c2184498f11538f1ebf0562619325b26d6ec328d2df
+    input_fingerprint: c35a06fab051ae6faeeaeeb22d7016de30ac1d18e61d6288fb24f13ba5499ba7
     template_sources:
     - Gemfile.example
   IRP.md:
     recipe: template_source_application_IRP_md
     action: write
     dest_sha256: 85d8887d9b0e77f7fa9835ca5b9be31f586fdc94764ed1819af2a9a7fec98e96
-    input_fingerprint: 42c7fefdf005c0f163d3cafba3e793d958b66d5747d9ad009b99796c310b021d
+    input_fingerprint: 55b350f41f6c635cd92126a99b9198e5b5f0ad6896c9335e1a55be016595c659
     template_sources:
     - IRP.md.example
   LICENSE.md:
     recipe: template_source_application_LICENSE_md
     action: write
     dest_sha256: 9e19b965e226d3d37f046109b9ac64ef75b912880189ca2fac595c2a6828d982
-    input_fingerprint: 67c88f47dd009b602d5d67769888e6db9f5233805356ad220ec66cfe9152a4b1
+    input_fingerprint: e9a1cab04e0e3f6cba210bf814236a68f5382ba5dd2d8e8448081aa57a771153
     template_sources:
     - LICENSE.md.example
   PolyForm-Small-Business-1.0.0.md:
     recipe: template_source_application_PolyForm_Small_Business_1_0_0_md
     action: write
     dest_sha256: 2f81e317d36f83a199c9fa10bcb250775fd90510303eaeb15aac2d8f0c1fc2d6
-    input_fingerprint: 1998cecfb3524f0502e306626cf88fe4aedff3887ec8073f3b0ee019342245fc
+    input_fingerprint: 3c6711e9aacaddfa119d45054d06d27cce7d605c3b7ad1f88225a5eb218b6077
     template_sources:
     - PolyForm-Small-Business-1.0.0.md.example
   README.md:
     recipe: template_source_application_README_md
     action: write
-    dest_sha256: bf6fb8bfdbf74c60ffa7d98f6e72b8f9ded72851bfb5abd5f768aec1ed430467
-    input_fingerprint: 4ccb1f1f1ddd6550bb4767b191a6159ac933981342d3391b717f557681130005
+    dest_sha256: a4d13db8c6cacb6b16d5cf329746db9f21ee2995c501bc055ec428654bd1e8cc
+    input_fingerprint: fe15e3ba21ce5bfb934e1beccdd13575771c1bc506a7ae8f9702bb00243f2b2a
     template_sources:
     - README.md.example
   REEK:
     recipe: template_source_application_REEK
     action: write
     dest_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    input_fingerprint: 78e2688f04096f0df4233b328b5902790ac50a4f5d164803e7a74ce6b7e7ae2e
+    input_fingerprint: 6c92ae33fb80d2838c9540ee2a1a0879771e1c2e6d3d45a46969f2f60dc3e206
     template_sources:
     - REEK
   RUBOCOP.md:
     recipe: template_source_application_RUBOCOP_md
     action: write
     dest_sha256: c09e5533ccc59b70a2efa05c99f66e521137c1053d3c12eb43509cebd5b68b0e
-    input_fingerprint: 6bb564d05d90db38b2ac80f07ac9fad0fe6c2526e8144e16b87427ef9c824303
+    input_fingerprint: 777aae4c8e92ccfad8429adcf4de99f33d5a5b432b455038dccc7709994990ee
     template_sources:
     - RUBOCOP.md.example
   Rakefile:
     recipe: template_source_application_Rakefile
     action: write
-    dest_sha256: 437de588ed1720cfda37f1777cef3383bdbea7b629073293e6b913007f1bd913
-    input_fingerprint: 37c01e015e771ab2bbd8a4ab88b0dd9e0091a1edd35b8c691c7b70be88fa11ab
+    dest_sha256: e4394c41bcae585349d307cbb3da36e3b19ab37bf21f5286dc6e868b7332a6cb
+    input_fingerprint: 0c8eef80b87d3e475185800bc61db6aff6d1f4f14bff987fa1ab7ed33a6e024e
     template_sources:
     - Rakefile.example
   SECURITY.md:
     recipe: template_source_application_SECURITY_md
     action: write
     dest_sha256: 50a9714541aaebec4b220074b9b41223d129c6e685bf4556afe47b9cfb67f305
-    input_fingerprint: 75fdf98d0d7d0f02e7c953f594727c915e8f720bc81ab9a918e95e814f248523
+    input_fingerprint: 137a5a0055887a45dbb4f1aed211e232693d29779d36dabce28e3f120a5d8e7f
     template_sources:
     - SECURITY.md.example
   bin/setup:
     recipe: template_source_application_bin_setup
     action: write
     dest_sha256: 0ac35089c95a91d8973fe7a318bf9fd98b9f8e00db92c5d9ca6cd858abb8d41b
-    input_fingerprint: 0f03fc4ea6344bd8cd684cd8bbe379fd2781ee1ea93993f36e25ee10970be55e
+    input_fingerprint: dfb50e46a1f82f9bdb4d31fe848a06049e2cab317623269832e410cf4c638356
     template_sources:
     - bin/setup.example
   bin/turbo_tests2:
     recipe: template_source_application_bin_turbo_tests2
     action: write
     dest_sha256: 0d81b72c359419a4f0146e8f0438c610211c528398b672c85325a568c9f26db2
-    input_fingerprint: bb2a839c9ccf3a544113dba15a8001548bfd53dbd118f2cb8636fe8f99022ebc
+    input_fingerprint: c0bd40c55f6483b5c7461db6f0d678564fb31bb6216bb3a7bc363476f32fb42c
     template_sources:
     - bin/turbo_tests2.example
   certs/pboling.pem:
     recipe: template_source_application_certs_pboling_pem
     action: write
     dest_sha256: 18956f60643666cc181e2743b3b3691bec08c5326f514f60af54d0cdb9ebc554
-    input_fingerprint: 249772b28e83364d532ff54c720bb711913e50e837410f2bac84e54f77c21bd5
+    input_fingerprint: d681c1c31e67c083e7dfa5101218e24e99569cd07e8f8a5c264e5c33ee5eff68
     template_sources:
     - certs/pboling.pem.example
   gemfiles/modular/benchmark/r4/v0.5.gemfile:
     recipe: template_source_application_gemfiles_modular_benchmark_r4_v0_5_gemfile
     action: write
     dest_sha256: 5bc3190090ae456df1a8cce28dd47a7fb293495f6d845ec7e53a7a8b50f14ae1
-    input_fingerprint: de5aee1cd51767c2d632160dc3184612adcd978d68a29e3f7173937869daf2a3
+    input_fingerprint: 3992b46b84ccae0e6afc1a765aa0f7319a769b739ba0ce0eaa90eb44b6415b2b
     template_sources:
     - gemfiles/modular/benchmark/r4/v0.5.gemfile.example
   gemfiles/modular/benchmark/vHEAD.gemfile:
     recipe: template_source_application_gemfiles_modular_benchmark_vHEAD_gemfile
     action: write
     dest_sha256: ca6cd52c55c3082759c6ddc97638970f12d953aec1822470823d316086aa6e25
-    input_fingerprint: f7b77c1dd6578d52a71edee4a568e0d321680a84a6161d1688d7b2045a32dca2
+    input_fingerprint: 44cb9e1da0ff53cabbc709c1b286b91c119ada2c6df91edac06f085c5a6d369e
     template_sources:
     - gemfiles/modular/benchmark/vHEAD.gemfile.example
   gemfiles/modular/cgi/r4/v0.5.gemfile:
     recipe: template_source_application_gemfiles_modular_cgi_r4_v0_5_gemfile
     action: write
     dest_sha256: c2d14a39377a2435419ceaca22a3421ebd899e9cba943df8a90b576a33624870
-    input_fingerprint: b716c833c4cc6ebd823895e876f3b4579824d8f43c39d4e79e2f59ff2a168891
+    input_fingerprint: 1a0ba512b510dcdb368ce2362a38ce2bd0a66743e732aef562f0d3d9a81bff68
     template_sources:
     - gemfiles/modular/cgi/r4/v0.5.gemfile.example
   gemfiles/modular/cgi/vHEAD.gemfile:
     recipe: template_source_application_gemfiles_modular_cgi_vHEAD_gemfile
     action: write
     dest_sha256: 864ac3e111eb5b3d191aab5b1f4b488b40f047c21cb600a7eb5098b93c5ec7e6
-    input_fingerprint: 135a0bba2159e2b2d6d473aad2f5c6d67db175d3fd3d1c328175e8f23e8a93f0
+    input_fingerprint: 0b76fa0c68265bcf543f769e84fde3b6bebae1ad3a9ae3b381e3b9a8cdd43c74
     template_sources:
     - gemfiles/modular/cgi/vHEAD.gemfile.example
   gemfiles/modular/changelog.gemfile:
     recipe: template_source_application_gemfiles_modular_changelog_gemfile
     action: write
     dest_sha256: 44729e3ae5292f707b9a8af906501b543ca3b7736cd5715b139224453c84c57e
-    input_fingerprint: 37e57b92be73b056b71f5bfecd7a54fe189dc36731edaa8d44dc88759d03e608
+    input_fingerprint: 950cf2600f9dc4ac896e771a76db53f6acec0a43841198739da286bb2d5f928c
     template_sources:
     - gemfiles/modular/changelog.gemfile.example
   gemfiles/modular/coverage.gemfile:
     recipe: template_source_application_gemfiles_modular_coverage_gemfile
     action: write
     dest_sha256: ef094118fe81658909d30f982edde1cf0008a75ff9ccaadc0fc429deb23822bf
-    input_fingerprint: ff80469bded79f689249b089a115a72abd39839883fd3fe2c4977c0a70c83999
+    input_fingerprint: d37c79b8f7fe258d6572839113889dbcbd771db649c4adf080c1fb9a03b13794
     template_sources:
     - gemfiles/modular/coverage.gemfile.example
   gemfiles/modular/coverage_local.gemfile:
     recipe: template_source_application_gemfiles_modular_coverage_local_gemfile
     action: write
     dest_sha256: 83200730684a4f238d60c0cddcdd9697b9cabd15b5e19ee01934265f4f295d9e
-    input_fingerprint: 90669598e6ecb2fe8462f7e5c795c20d5f782678eb6043507c1d01c9a740df3e
+    input_fingerprint: 8b7b68fa6c9480c7d487990a0246e2fa2738da73cbc57151614408cb47d84f73
     template_sources:
     - gemfiles/modular/coverage_local.gemfile.example
   gemfiles/modular/debug.gemfile:
     recipe: template_source_application_gemfiles_modular_debug_gemfile
     action: write
     dest_sha256: 42ca4ca7f3fbe4e7c842fd38a5e38c1aacb365a01239f83b4c9a40f1ec3033ad
-    input_fingerprint: 15af3d01a1bd51151e870078c6842d024405f6d7b000be2f1d30af3e552d742d
+    input_fingerprint: 79f7950194ebe733390ae0f11094e8796c1cf9656b4944308ef70628cb18ec0d
     template_sources:
     - gemfiles/modular/debug.gemfile.example
   gemfiles/modular/documentation.gemfile:
     recipe: template_source_application_gemfiles_modular_documentation_gemfile
     action: write
     dest_sha256: 81e38a6d23d493f5eb670b770409991096e2905433fcb6541f95e8850d6d4160
-    input_fingerprint: 642474d783bd792e4a909ce55389acc83660ad12016a12bfed727dc752032a02
+    input_fingerprint: 7afc3a9a804d97af18dc2270d4283ee44ff8f891f8d8c93ee23c391c31dd000a
     template_sources:
     - gemfiles/modular/documentation.gemfile.example
   gemfiles/modular/documentation_local.gemfile:
     recipe: template_source_application_gemfiles_modular_documentation_local_gemfile
     action: write
     dest_sha256: 345f71db56ac5c991026162dee310996598666d900ea3230ad604bae3b9a5cbf
-    input_fingerprint: 173b140fea0e0df2d3dd8f489355449e5e32fdfb0bd3eef80a80ad9a3fd85b06
+    input_fingerprint: b06a00b7102787b762c9376b9bb50e35f80bdb9b7f163a2c861f7811cbc0f556
     template_sources:
     - gemfiles/modular/documentation_local.gemfile.example
   gemfiles/modular/erb/r3/v5.0.gemfile:
     recipe: template_source_application_gemfiles_modular_erb_r3_v5_0_gemfile
     action: write
     dest_sha256: 54309ac6a36e502f4df58ecba08f351b5532ae82759c4364969576f875374b24
-    input_fingerprint: cbd0397c9542bbe4ff79774bef8c58c52553c372a0c47213f150d2c71208125b
+    input_fingerprint: cbb618ea72b3ddabddf7412db0c2dbbed1a6e2f5c52a45833d4f909366c532a1
     template_sources:
     - gemfiles/modular/erb/r3/v5.0.gemfile.example
   gemfiles/modular/erb/r4/v5.0.gemfile:
     recipe: template_source_application_gemfiles_modular_erb_r4_v5_0_gemfile
     action: write
     dest_sha256: 54309ac6a36e502f4df58ecba08f351b5532ae82759c4364969576f875374b24
-    input_fingerprint: c1a52411d39f59793a3cf973e1aeebbd538c7f17a7ace97b79b2007acff6c9e7
+    input_fingerprint: ede18220a72ee7cc4e7663ae0a1c5e07ff37e8d40911febaadff5876d2f6f1b7
     template_sources:
     - gemfiles/modular/erb/r4/v5.0.gemfile.example
   gemfiles/modular/erb/vHEAD.gemfile:
     recipe: template_source_application_gemfiles_modular_erb_vHEAD_gemfile
     action: write
     dest_sha256: ad6f104a49e80e0cf625440e3dc816343fe7e2f037fc4971df75e7bb4305c683
-    input_fingerprint: 93fa3b2d892af36308bf4134d2b734261d01bdbc90592700cd0ad9209e589903
+    input_fingerprint: fee95d2483f90ec60ea289888181394bd6700f29ac6b4af4eec588ae764b9e35
     template_sources:
     - gemfiles/modular/erb/vHEAD.gemfile.example
   gemfiles/modular/json/truffleruby_22_3.gemfile:
     recipe: template_source_application_gemfiles_modular_json_truffleruby_22_3_gemfile
     action: write
     dest_sha256: 249c12eacbe90f9d0d2e81e7a62c4c7e9102e504ededcda4ecf660cb3bb68be4
-    input_fingerprint: b457e7183ccf047466f9480aa999029bdca6ba16c68f1a3c376e94824dc01802
+    input_fingerprint: d0ff80b6ed981cc72d44c4c4f53d08cedf897a188eb3056769beb4558c394a5c
     template_sources:
     - gemfiles/modular/json/truffleruby_22_3.gemfile.example
   gemfiles/modular/json/truffleruby_23_0.gemfile:
@@ -822,216 +822,216 @@ files:
     recipe: template_source_application_gemfiles_modular_json_truffleruby_23_1_gemfile
     action: write
     dest_sha256: '080fcbdaf2bec73cad40832a3d51eebb380af789917b96f493d1460b0dd6361d'
-    input_fingerprint: 89b1422bfd08f9d69473304bce643340cff7e926d0cac9fff7fbe3deb8333a8d
+    input_fingerprint: fe9f738ea2b93ba971f70a650999869604b46d582e3f5e2c3038faa033f74c40
     template_sources:
     - gemfiles/modular/json/truffleruby_23_1.gemfile.example
   gemfiles/modular/mutex_m/r3/v0.3.gemfile:
     recipe: template_source_application_gemfiles_modular_mutex_m_r3_v0_3_gemfile
     action: write
     dest_sha256: 887eaaff14e1f1d24087a82ec117450559eab9552260a132caf56f21e4c681e1
-    input_fingerprint: 45e9605386f254447d3ad0d2f6070763ce3d164adac1de95b5fd936b740a70de
+    input_fingerprint: eed169a71d11b56a257eb8594c64d6e502ff3bd3acd51c17aeebbca5b83f0877
     template_sources:
     - gemfiles/modular/mutex_m/r3/v0.3.gemfile.example
   gemfiles/modular/mutex_m/r4/v0.3.gemfile:
     recipe: template_source_application_gemfiles_modular_mutex_m_r4_v0_3_gemfile
     action: write
     dest_sha256: 887eaaff14e1f1d24087a82ec117450559eab9552260a132caf56f21e4c681e1
-    input_fingerprint: 0a6e1d709e5a41f98d828fd475fedc9644befc285109e0ab3385f0c377d88b6e
+    input_fingerprint: 9f5578860a1f13c9d037049f3736d78069082d452f7dd0b17b01e4718c310890
     template_sources:
     - gemfiles/modular/mutex_m/r4/v0.3.gemfile.example
   gemfiles/modular/mutex_m/vHEAD.gemfile:
     recipe: template_source_application_gemfiles_modular_mutex_m_vHEAD_gemfile
     action: write
     dest_sha256: '08018641c97f894788fa91b462da504ab2237213d18d95404136c393274ae3cb'
-    input_fingerprint: e31060c676e4aa89525a9e4cbcb0e1942c0e7af5c1a69ebdc2d4bd92c9f10dbe
+    input_fingerprint: 5b062a6697f56b8c2cb95f96ef4741954effc02d5f750d18dd2499000a356be1
     template_sources:
     - gemfiles/modular/mutex_m/vHEAD.gemfile.example
   gemfiles/modular/optional.gemfile:
     recipe: template_source_application_gemfiles_modular_optional_gemfile
     action: write
     dest_sha256: 701f4a24e6dff702d979be2e8dc1fdc4ae03d2699550892362954aa144bebe8c
-    input_fingerprint: 696a8f25ddbc046bdeaea5ebacb599c08dc6496f882ac3ea27d8c515dbac9d02
+    input_fingerprint: 50759676959b18b77bf7b7c1876f506094cd7dfa4403f4d0176d5011f15fbe11
     template_sources:
     - gemfiles/modular/optional.gemfile.example
   gemfiles/modular/ostruct/r4/v0.6.gemfile:
     recipe: template_source_application_gemfiles_modular_ostruct_r4_v0_6_gemfile
     action: write
     dest_sha256: 6086415c154f3de3fa6fdbe4ff5c5bd9f455fa57d67338a36043fa5b4e7b5c02
-    input_fingerprint: 86decd8f9a518e87de0acfab6627e5b9a06cd299465939afc7e6afa1b7f72bec
+    input_fingerprint: 225fbfbce5fc056ffb926163e42bd9b92d242aa0f2d0bede35375c9c0e9ecf95
     template_sources:
     - gemfiles/modular/ostruct/r4/v0.6.gemfile.example
   gemfiles/modular/rspec.gemfile:
     recipe: template_source_application_gemfiles_modular_rspec_gemfile
     action: write
     dest_sha256: d8d11fa8421d4fd5fe740f10c785ae923106c5e5dcc9281047f3425d43ccb4b8
-    input_fingerprint: 9b6120ecf81a4ec89e69fd0617f3012c1a754f1cef8efec6a4e3f222f24cbbd5
+    input_fingerprint: f62782dea0fb4472df31b6c7734bb934da437c8c01b2b262e0343420e72c7f44
     template_sources:
     - gemfiles/modular/rspec.gemfile.example
   gemfiles/modular/rspec_junit_formatter/r3.2/v0.6.gemfile:
     recipe: template_source_application_gemfiles_modular_rspec_junit_formatter_r3_2_v0_6_gemfile
     action: write
     dest_sha256: 2b46ffe6f9655a298d82f5aa4322962cd6bee0bf7dd2031b4fe1cd38f1af0749
-    input_fingerprint: 5ed7570f32364301deb17c50b170ba54e9ce4e0741b46b146fd5be8dcd5e2881
+    input_fingerprint: 8fbb128ece3c2efe6dbd359232b2cb81288c4a8ff30e1f8abcf8c9ab81baa2e5
     template_sources:
     - gemfiles/modular/rspec_junit_formatter/r3.2/v0.6.gemfile.example
   gemfiles/modular/rspec_junit_formatter/r3/v0.8.gemfile:
     recipe: template_source_application_gemfiles_modular_rspec_junit_formatter_r3_v0_8_gemfile
     action: write
     dest_sha256: 6f873df95341ca301d7b57fccec3f9b94a8f851b66e87b4189614ea220307562
-    input_fingerprint: d9007c00b2636fae2b17f7f165ba26c11cf247c4b4ef19920c0daf515d6af9a6
+    input_fingerprint: 47a7ec432fbc9110290a1424ca45201376267b03f29b32c1ba6a265f2662756f
     template_sources:
     - gemfiles/modular/rspec_junit_formatter/r3/v0.8.gemfile.example
   gemfiles/modular/rspec_junit_formatter/r4/v0.8.gemfile:
     recipe: template_source_application_gemfiles_modular_rspec_junit_formatter_r4_v0_8_gemfile
     action: write
     dest_sha256: 6f873df95341ca301d7b57fccec3f9b94a8f851b66e87b4189614ea220307562
-    input_fingerprint: 57c1ff63b4ceae733beeebf6ea4be99c39c98b5aaf952632ad576504295df9c7
+    input_fingerprint: d7f889f1074000df68c7276fff020dff7fca235b907072a65f9c2661b908d368
     template_sources:
     - gemfiles/modular/rspec_junit_formatter/r4/v0.8.gemfile.example
   gemfiles/modular/runtime_heads.gemfile:
     recipe: template_source_application_gemfiles_modular_runtime_heads_gemfile
     action: write
     dest_sha256: 6ac7158c4a3088190f2a9082f01439eb27eca2172ab3464b15c9cb045aa885e1
-    input_fingerprint: be74351e06028dc02598f54eff8df777e117c2773371874bd484954e9099b51c
+    input_fingerprint: aeafc45a7c1260fc8413fcc62f8e76420a56967b6cb9b6d70d22daced62a382d
     template_sources:
     - gemfiles/modular/runtime_heads.gemfile.example
   gemfiles/modular/stringio/r3/v3.0.gemfile:
     recipe: template_source_application_gemfiles_modular_stringio_r3_v3_0_gemfile
     action: write
     dest_sha256: 476f88c1f0b1acd03a4ef485459d3cc2292c8830295d9038d84666055befc946
-    input_fingerprint: 88ed4a85786584b50c26a600ca961d70984684eba4637a8e7b50bf665b9ccaa9
+    input_fingerprint: 949074a1ee095b2c0eac3c26d30f6dd5f5e2d9873cf2262a9c984ef4617bd640
     template_sources:
     - gemfiles/modular/stringio/r3/v3.0.gemfile.example
   gemfiles/modular/stringio/r4/v3.0.gemfile:
     recipe: template_source_application_gemfiles_modular_stringio_r4_v3_0_gemfile
     action: write
     dest_sha256: 476f88c1f0b1acd03a4ef485459d3cc2292c8830295d9038d84666055befc946
-    input_fingerprint: b8d2b529f2d6b9bfefc0c9ef333a3e808fb3c00992fc6516bd602df74732208d
+    input_fingerprint: b2aca0c891bf3fdb695ac6f59452865d777e040e2f1e49c1fe1c34d131c9575a
     template_sources:
     - gemfiles/modular/stringio/r4/v3.0.gemfile.example
   gemfiles/modular/stringio/vHEAD.gemfile:
     recipe: template_source_application_gemfiles_modular_stringio_vHEAD_gemfile
     action: write
     dest_sha256: e0497ab6dad9667b22725485b781e9d99349a079250eb29cb125d58f01f4a5be
-    input_fingerprint: 91bf39f8d45055faf1e918d77f975f53ece0ce0ef30a1c095932aa86536d8d4d
+    input_fingerprint: cee8a2a89a4c7d84bf59ecc93359a6993d64e46223ac477a173a57f1bc512acc
     template_sources:
     - gemfiles/modular/stringio/vHEAD.gemfile.example
   gemfiles/modular/style.gemfile:
     recipe: template_source_application_gemfiles_modular_style_gemfile
     action: write
     dest_sha256: 4d70648424a00a0d4aa3156cc6a136a76130123caefdec82c0ea79d779a7183d
-    input_fingerprint: 76624e726ae1a3ea88ecbd98b605d9e2e9e3b69e71356905cc826314db6a7e50
+    input_fingerprint: 85ec1ccef5992172ee956958f5be016c7cc6ca38b4b1fe2901013262c01708b7
     template_sources:
     - gemfiles/modular/style.gemfile.example
   gemfiles/modular/style_local.gemfile:
     recipe: template_source_application_gemfiles_modular_style_local_gemfile
     action: write
     dest_sha256: 32a9dd8563acb19cf51740589c51214bf4b7e8d330146cab59ee093222768d64
-    input_fingerprint: 218044db41e7565a2b499f95add7d125b7b31dd689487105539f841d06025742
+    input_fingerprint: 4bc82c0e7294d09425a8398ef611a6b8be4c535a9b381f8c779fdae2b0ea09b7
     template_sources:
     - gemfiles/modular/style_local.gemfile.example
   gemfiles/modular/templating.gemfile:
     recipe: template_source_application_gemfiles_modular_templating_gemfile
     action: write
     dest_sha256: 6fe36bfb2608a9168e5bbf427c9dafa8ca51ac85aa6b0b7aaa11f1e843b29487
-    input_fingerprint: 7659cfdabb07ae5a5821c6fdfc0503f961b6318cf520d8361a5991d3e09218e8
+    input_fingerprint: '0599ad3885b466ea751c4a02f8f10ae59c96683f228c2a58e4ffd3fe35db992e'
     template_sources:
     - gemfiles/modular/templating.gemfile.example
   gemfiles/modular/templating_local.gemfile:
     recipe: template_source_application_gemfiles_modular_templating_local_gemfile
     action: write
     dest_sha256: f7056d9a164afc5e903df2a107a52f77e2a6ad472b20dc20d03adcaf34bfc0ee
-    input_fingerprint: c15d879c42f6c673e1872befe0f4d04e1d3147662eba24269d62f77670874ece
+    input_fingerprint: ba63c1c5b0c789276667e0a7296cd40358e56b9df51da3941b4aa709b8751718
     template_sources:
     - gemfiles/modular/templating_local.gemfile.example
   gemfiles/modular/webrick/r4/v1.9.gemfile:
     recipe: template_source_application_gemfiles_modular_webrick_r4_v1_9_gemfile
     action: write
     dest_sha256: 1ee940ff54d5ca3ce7fcff0d82ee9553386979656b9e220d5be5404d0991d5ea
-    input_fingerprint: 29a22fad1d52213ae8d1f3bea1901d39e75e5d704180b721c5fbf67eaf6c9f62
+    input_fingerprint: 5dc3f74eae0628aaad7803ca5f78485dc41936fb93ea5a39c7761f8e08511b54
     template_sources:
     - gemfiles/modular/webrick/r4/v1.9.gemfile.example
   gemfiles/modular/webrick/vHEAD.gemfile:
     recipe: template_source_application_gemfiles_modular_webrick_vHEAD_gemfile
     action: write
     dest_sha256: 9d76734cc744f53d6bdf2035a1d97e64ce628065c1114f4021827c922fdffb4b
-    input_fingerprint: 1e9483e0638c1fd2368a2397411d11302bff80e5a26f9435dcf79f630018c1dd
+    input_fingerprint: 99c9be66b21b83cccd85e076af00add9dcdf6d4b2a2f48d1701153d8be0fc00a
     template_sources:
     - gemfiles/modular/webrick/vHEAD.gemfile.example
   gemfiles/modular/x_std_libs.gemfile:
     recipe: template_source_application_gemfiles_modular_x_std_libs_gemfile
     action: write
     dest_sha256: b3eb60ea567f6e96e20c323e6d9542654034745197348281d23da65adbb02841
-    input_fingerprint: 3e1ee1d43fb4de962596a749e8acb984dea4ce6299fa872061bfce787f1731af
+    input_fingerprint: cb131f4e1983a21b7789cae5d3a401e49b3ac763d44812ce77a3ab29de6ebc30
     template_sources:
     - gemfiles/modular/x_std_libs.gemfile.example
   gemfiles/modular/x_std_libs/r3/libs.gemfile:
     recipe: template_source_application_gemfiles_modular_x_std_libs_r3_libs_gemfile
     action: write
     dest_sha256: 546f8849f4267bb19aa10ff0de40be30957197f229e6887847181ea9127b2650
-    input_fingerprint: 4bb815cde7cc40df1887886569882200321fe6dece5733d25ce86ff414b8af0d
+    input_fingerprint: cc44283cb60a5ec20e4d8f02008e7d6b86bdb075064a1b67bef9610581c5b9fd
     template_sources:
     - gemfiles/modular/x_std_libs/r3/libs.gemfile.example
   gemfiles/modular/x_std_libs/r4/libs.gemfile:
     recipe: template_source_application_gemfiles_modular_x_std_libs_r4_libs_gemfile
     action: write
     dest_sha256: 3f5fcf74ae834e8e08b4a40f04f0e76219af227d881ec17d6cf5fde4876d166a
-    input_fingerprint: e6106041d0e0cd119563d928619f354b41a6c48fbd783f3651107393ec7333e8
+    input_fingerprint: f89c3c7a39ade0efb5be29a102a019bea47e7c28c9c30f7d5d9ff124b683a32a
     template_sources:
     - gemfiles/modular/x_std_libs/r4/libs.gemfile.example
   gemfiles/modular/x_std_libs/vHEAD.gemfile:
     recipe: template_source_application_gemfiles_modular_x_std_libs_vHEAD_gemfile
     action: write
     dest_sha256: d3133ec4c0638363a7fb025d19be7e95a615fd61c35ddb8d17f2280ee74a7486
-    input_fingerprint: 1bb77836a4da3add579e71f7b37bb3b79a6622f23de8f1f8e2c95b72a972e36e
+    input_fingerprint: fa6d3370107d1c10a413b369be0ce08088ab53215edc0abd9a5392f91163d057
     template_sources:
     - gemfiles/modular/x_std_libs/vHEAD.gemfile.example
   lib/token/resolver/version.rb:
     recipe: template_source_application_lib_token_resolver_version_rb
     action: write
     dest_sha256: 6a0ed818c1df20a3763317c3209de8f90790bd38e63e71117134257619c39b7a
-    input_fingerprint: ef13a5f601ae5008cb5b6b0fe5e6725542f2d007a06935f919546c7beb797beb
+    input_fingerprint: 37c62f8de3d9c82a032585cfeeb8c6ec07085cb4f81076145efc2fb2ce9143f2
     template_sources:
     - lib/gem/version.rb.example
   mise.toml:
     recipe: template_source_application_mise_toml
     action: write
     dest_sha256: 2a12b94dce607aa53966fe726b399a36559f04cddfd62ed8ce8df58500ac286a
-    input_fingerprint: 9740474cacf90147a9e34543b5412ba174f10713b00f04cdec7af935b3a6f35a
+    input_fingerprint: b31ed51bd2720e039d65f5fa526519febbf2e3e5bd0dc79b511bd62ca807ea6a
     template_sources:
     - mise.toml.example
   parsers.toml:
     recipe: template_source_application_parsers_toml
     action: write
     dest_sha256: f0538ae7ad8596be2dc39b3ea663f1164dec21fb0457233c1885097e774aff6f
-    input_fingerprint: 9543734bece06f1385153273ce2a22372929a63cfbcd01394036dd3eba33ee59
+    input_fingerprint: 59b3040f558e1e4625df43cca31d999c5d2ce3a98d6f39a4f2c8a16ec0d8d15b
     template_sources:
     - parsers.toml.example
   sig/token/resolver.rbs:
     recipe: template_source_application_sig_token_resolver_rbs
     action: write
     dest_sha256: 327c5eb4455261d6989d890b08f58fc0e1e41c07176fcd6470334d49d0e47d1b
-    input_fingerprint: 1153e3eb1696c6f81891a37306367619cf53ab35b2cafb4e05494eaf2f7b4f2f
+    input_fingerprint: 9cb8ef61f3b377c6245585540d7949c45e026c4ae3239f45b6f2f52e94969ec9
     template_sources:
     - sig/gem.rbs.example
   spec/README.md:
     recipe: template_source_application_spec_README_md
     action: write
     dest_sha256: d8f0d2288bdee716c18b093755c6eff2158e81620306cbf96fc62226a8f22f1c
-    input_fingerprint: 93d583e63f0f5f5049ddb0ebec8a7c5c551728cb8afe305ba78eb08779509234
+    input_fingerprint: a3eec4eca347f707058450b74156fc7ad5f052d100192f3f4910a4d1a4d46b35
     template_sources:
     - spec/README.md.example
   spec/spec_helper.rb:
     recipe: template_source_application_spec_spec_helper_rb
     action: write
     dest_sha256: e293454bb141b780fa3618c190a0455042f08e172bb557fd0abde5418ec7612e
-    input_fingerprint: 484a70b8fd125d4322007a5cb6cd6c17288fcd159ae35fa074c89f783d0d662b
+    input_fingerprint: c2cf7b3de282c1f2cb73b695e76adc02d8d96228496b24c3c423f527ef149626
     template_sources:
     - spec/spec_helper.rb.example
   token-resolver.gemspec:
     recipe: template_source_application_token_resolver_gemspec
     action: write
     dest_sha256: fcb0517f05de14e49fa4d66b177dd03f95ed6014e0385cf5cc550a62faa40fb9
-    input_fingerprint: a8e2ffeee14c65d0a3eea2811d8c9d2fdc94338502ef576a441cbedb1b5121a4
+    input_fingerprint: f0510a6fc39ac94690294acafd72fbc3ee42c4ac9a12b417eabd31b15dbb76d5
     template_sources:
     - gem.gemspec.example
