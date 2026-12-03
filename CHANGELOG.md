@@ -22,6 +22,23 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [2.0.18] - 2026-12-03
+
+- TAG: [v2.0.18][2.0.18t]
+- COVERAGE: 100.00% -- 267/267 lines in 11 files
+- BRANCH COVERAGE: 100.00% -- 64/64 branches in 11 files
+- 98.39% documented
+
+### Changed
+
 - [kc] kettle-jem/template: updated 25 project files since the last release:
   - code and tests (1)
   - configuration (1)
@@ -39,17 +56,11 @@ Please file a bug if you notice a violation of semantic versioning.
   characters by removing duplicate sections, a hardcoded local path, and
   IDE-specific tool names.
 
-### Deprecated
-
 ### Removed
 
 - kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
   and badges; `SECURITY.md` now directs vulnerability reports to GitHub Private
   Vulnerability Reporting.
-
-### Fixed
-
-### Security
 
 ## [2.0.17] - 2026-11-27
 
@@ -511,7 +522,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Security
 
-[Unreleased]: https://github.com/kettle-dev/token-resolver/compare/v2.0.17...HEAD
+[Unreleased]: https://github.com/kettle-dev/token-resolver/compare/v2.0.18...HEAD
+[2.0.18]: https://github.com/kettle-dev/token-resolver/compare/v2.0.17...v2.0.18
+[2.0.18t]: https://github.com/kettle-dev/token-resolver/releases/tag/v2.0.18
 [2.0.17]: https://github.com/kettle-dev/token-resolver/compare/v2.0.16...v2.0.17
 [2.0.17t]: https://github.com/kettle-dev/token-resolver/releases/tag/v2.0.17
 [2.0.16]: https://github.com/kettle-dev/token-resolver/compare/v2.0.15...v2.0.16
