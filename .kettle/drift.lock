@@ -3,8 +3,17 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        130,
-        158
+        139,
+        167
+      ]
+    }
+  ],
+  "- code and tests (1)\n- configuration (1)": [
+    {
+      "file": "CHANGELOG.md",
+      "lines": [
+        26,
+        207
       ]
     }
   ],
@@ -12,9 +21,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        31,
-        77,
-        180
+        86,
+        189
       ]
     }
   ],
@@ -22,8 +30,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        26,
-        73
+        27,
+        82
       ]
     }
   ],
@@ -31,9 +39,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        32,
-        78,
-        97
+        87,
+        106
       ]
     }
   ],
@@ -41,8 +48,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        98,
-        117
+        107,
+        126
       ]
     }
   ],
@@ -50,9 +57,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        33,
-        79,
-        136
+        88,
+        145
       ]
     }
   ],
@@ -60,8 +66,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        80,
-        137
+        89,
+        146
       ]
     }
   ],
