@@ -3,8 +3,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        139,
-        167
+        159,
+        187
       ]
     }
   ],
@@ -12,8 +12,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        26,
-        207
+        52,
+        227
       ]
     }
   ],
@@ -21,8 +21,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        86,
-        189
+        106,
+        209
       ]
     }
   ],
@@ -30,21 +30,12 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        27,
-        82
+        53,
+        102
       ]
     }
   ],
   "- dependencies (2)\n- documentation (1)": [
-    {
-      "file": "CHANGELOG.md",
-      "lines": [
-        87,
-        106
-      ]
-    }
-  ],
-  "- documentation (1)\n- other (1)": [
     {
       "file": "CHANGELOG.md",
       "lines": [
@@ -53,12 +44,21 @@
       ]
     }
   ],
+  "- documentation (1)\n- other (1)": [
+    {
+      "file": "CHANGELOG.md",
+      "lines": [
+        127,
+        146
+      ]
+    }
+  ],
   "- documentation (1)\n- other (2)": [
     {
       "file": "CHANGELOG.md",
       "lines": [
-        88,
-        145
+        108,
+        165
       ]
     }
   ],
@@ -66,44 +66,26 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        89,
-        146
-      ]
-    }
-  ],
-  "- ruby: \"ruby\"\nappraisal: \"current\"": [
-    {
-      "file": ".github/workflows/current.yml",
-      "lines": [
-        41,
-        47
-      ]
-    }
-  ],
-  "exec_cmd: \"kettle-test\"\nrubygems: latest": [
-    {
-      "file": ".github/workflows/current.yml",
-      "lines": [
-        44,
-        50
+        109,
+        166
       ]
     }
   ],
   "out != \"\" { print > out }\n' \"$bundle\"": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        95,
-        124
+        90,
+        119
       ]
     }
   ],
   "subject=\"$(openssl x509 -in \"$file\" -noout -subject 2>/dev/null || true)\"\nif [ -n \"$subject\" ] && matches \"$subject\"; then": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        103,
-        127
+        98,
+        122
       ]
     }
   ]

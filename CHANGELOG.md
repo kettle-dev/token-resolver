@@ -22,6 +22,15 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+- [kc] kettle-jem/template: updated 7 project files since the last release:
+  - dependencies (4)
+  - other (1)
+  - workflows (2)
+
+- kettle-jem-template-20261203-007 - Split non-Linux CI lanes (macOS and
+  Windows) out of `.github/workflows/current.yml` into `.github/workflows/platforms.yml`
+  (with `fail-fast: false`) so macOS runner starvation does not turn the Current MRI badge red.
+
 ### Deprecated
 
 ### Removed
