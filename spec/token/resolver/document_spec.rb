@@ -107,13 +107,14 @@ RSpec.describe Token::Resolver::Document do
       expect(doc.text_only?).to be true
     end
 
-    it "falls back to text when parslet cannot parse input" do
+    it "falls back to text when scanner and parslet cannot parse input" do
       parser_class = Class.new do
         def parse(_input)
           raise Parslet::ParseFailed, "parse failed"
         end
       end
 
+      allow(described_class).to receive(:compiled_patterns).and_raise(RegexpError, "unsupported pattern")
       allow(Token::Resolver::Grammar).to receive(:build).and_return(parser_class)
 
       doc = described_class.new("{KJ|NAME}", config: config)

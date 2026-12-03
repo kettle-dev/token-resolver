@@ -63,18 +63,82 @@ module Token
         tokens.empty?
       end
 
+      @scanner_cache = {} # rubocop:disable ThreadSafety/MutableClassInstanceVariable
+      @scanner_cache_mutex = Mutex.new
+
+      class << self
+        # Build (or retrieve from cache) compiled Regexp matchers for a Config.
+        #
+        # @param config [Config] Token configuration
+        # @return [Array(Regexp, Regexp)] [token_pattern, separator_pattern]
+        def compiled_patterns(config)
+          @scanner_cache_mutex.synchronize do
+            @scanner_cache[config] ||= build_patterns(config)
+          end
+        end
+
+        private
+
+        def build_patterns(config)
+          terminators = ([config.post] + config.separators).uniq
+          term_lookahead = "(?!#{terminators.map { |t| Regexp.escape(t) }.join("|")})"
+          seg_re = "(?:#{term_lookahead}#{config.segment_pattern})+"
+          sep_re = config.separators.map { |s| Regexp.escape(s) }.join("|")
+          min_rep = config.min_segments - 1
+          max_rep = config.max_segments ? (config.max_segments - 1).to_s : ""
+
+          token_re = Regexp.new(
+            "\\G#{Regexp.escape(config.pre)}(#{seg_re}(?:(?:#{sep_re})#{seg_re}){#{min_rep},#{max_rep}})#{Regexp.escape(config.post)}"
+          )
+          sep_split_re = Regexp.new("(?:#{sep_re})")
+          [token_re, sep_split_re]
+        end
+      end
+
       private
 
       def parse(input)
         # Fast-path: if input doesn't contain the pre delimiter, no tokens possible
         return [Node::Text.new(input)] if input.nil? || input.empty? || !input.include?(@config.pre)
 
+        scan(input)
+      rescue RegexpError
+        # Fallback to Parslet if a custom segment_pattern isn't directly embeddable
+        parse_with_parslet(input)
+      end
+
+      def parse_with_parslet(input)
         parser_class = Grammar.build(@config)
         tree = parser_class.new.parse(input)
         Transform.apply(tree, @config)
       rescue Parslet::ParseFailed
         # Grammar should never fail, but if it does, treat entire input as text
         [Node::Text.new(input)]
+      end
+
+      def scan(input)
+        token_re, sep_split_re = self.class.compiled_patterns(@config)
+        pre = @config.pre
+        nodes = []
+        text_start = 0
+        search_pos = 0
+        len = input.length
+
+        while search_pos < len && (hit = input.index(pre, search_pos))
+          match = token_re.match(input, hit)
+          if match
+            nodes << Node::Text.new(input[text_start...hit]) if hit > text_start
+            segments = match[1].split(sep_split_re, -1)
+            nodes << Node::Token.new(segments, @config)
+            text_start = match.end(0)
+            search_pos = text_start
+          else
+            search_pos = hit + 1
+          end
+        end
+
+        nodes << Node::Text.new(input[text_start..]) if text_start < len
+        nodes
       end
     end
   end
