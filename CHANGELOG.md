@@ -30,7 +30,7 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Security
 
-## [2.0.21] - 2026-12-03
+## [2.0.21] - 2026-12-04
 
 - TAG: [v2.0.21][2.0.21t]
 - COVERAGE: 99.70% -- 335/336 lines in 11 files
