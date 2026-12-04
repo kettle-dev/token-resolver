@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [2.0.19] - 2026-12-03
+
+- TAG: [v2.0.19][2.0.19t]
+- COVERAGE: 99.67% -- 304/305 lines in 11 files
+- BRANCH COVERAGE: 98.63% -- 72/73 branches in 11 files
+- 98.41% documented
+
+### Added
+
 - kettle-jem-template-20261025-001 - Duel performance regression guards: the
   Perf workflow compares each pull request, each push to main, and, on a
   schedule, the last release, and `rake duel` compares local changes, with
@@ -38,14 +57,6 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261203-007 - Split non-Linux CI lanes (macOS and
   Windows) out of `.github/workflows/current.yml` into `.github/workflows/platforms.yml`
   (with `fail-fast: false`) so macOS runner starvation does not turn the Current MRI badge red.
-
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
 
 ## [2.0.18] - 2026-12-03
 
@@ -539,7 +550,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Security
 
-[Unreleased]: https://github.com/kettle-dev/token-resolver/compare/v2.0.18...HEAD
+[Unreleased]: https://github.com/kettle-dev/token-resolver/compare/v2.0.19...HEAD
+[2.0.19]: https://github.com/kettle-dev/token-resolver/compare/v2.0.18...v2.0.19
+[2.0.19t]: https://github.com/kettle-dev/token-resolver/releases/tag/v2.0.19
 [2.0.18]: https://github.com/kettle-dev/token-resolver/compare/v2.0.17...v2.0.18
 [2.0.18t]: https://github.com/kettle-dev/token-resolver/releases/tag/v2.0.18
 [2.0.17]: https://github.com/kettle-dev/token-resolver/compare/v2.0.16...v2.0.17

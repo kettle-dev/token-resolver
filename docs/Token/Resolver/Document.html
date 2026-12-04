@@ -208,6 +208,39 @@ the input and Transform to convert the parse tree into node objects.</p>
 
   
     <h2>
+      Class Method Summary
+      <small><a href="#" class="summary_toggle">collapse</a></small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#compiled_patterns-class_method" title="compiled_patterns (class method)">.<strong>compiled_patterns</strong>(config)  &#x21d2; Array(Regexp, Regexp) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Build (or retrieve from cache) compiled Regexp matchers for a Config.</p>
+</div></span>
+  
+</li>
+
+      
+    </ul>
+    
+  
+    <h2>
       Instance Method Summary
       <small><a href="#" class="summary_toggle">collapse</a></small>
     </h2>
@@ -543,6 +576,92 @@ the input and Transform to convert the parse tree into node objects.</p>
     
   </div>
 
+
+  <div id="class_method_details" class="method_details_list">
+    <h2>Class Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="compiled_patterns-class_method">
+  
+    .<strong>compiled_patterns</strong>(config)  &#x21d2; <tt>Array(Regexp, Regexp)</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Build (or retrieve from cache) compiled Regexp matchers for a Config.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>config</span>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="Config.html" title="Token::Resolver::Config (class)">Config</a></span></tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>Token configuration</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Array(Regexp, Regexp)</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>[token_pattern, separator_pattern]</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+74
+75
+76
+77
+78</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/token/resolver/document.rb', line 74</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_compiled_patterns'>compiled_patterns</span><span class='lparen'>(</span><span class='id identifier rubyid_config'>config</span><span class='rparen'>)</span>
+  <span class='ivar'>@scanner_cache_mutex</span><span class='period'>.</span><span class='id identifier rubyid_synchronize'>synchronize</span> <span class='kw'>do</span>
+    <span class='ivar'>@scanner_cache</span><span class='lbracket'>[</span><span class='id identifier rubyid_config'>config</span><span class='rbracket'>]</span> <span class='op'>||=</span> <span class='id identifier rubyid_build_patterns'>build_patterns</span><span class='lparen'>(</span><span class='id identifier rubyid_config'>config</span><span class='rparen'>)</span>
+  <span class='kw'>end</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+  </div>
 
   <div id="instance_method_details" class="method_details_list">
     <h2>Instance Method Details</h2>
