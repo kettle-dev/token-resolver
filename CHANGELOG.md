@@ -22,10 +22,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 4 project files since the last release:
-  - dependencies (3)
-  - other (1)
-
 ### Deprecated
 
 ### Removed
@@ -33,6 +29,19 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 ### Security
+
+## [2.0.21] - 2026-12-03
+
+- TAG: [v2.0.21][2.0.21t]
+- COVERAGE: 99.70% -- 335/336 lines in 11 files
+- BRANCH COVERAGE: 96.51% -- 83/86 branches in 11 files
+- 98.48% documented
+
+### Changed
+
+- [kc] kettle-jem/template: updated 4 project files since the last release:
+  - dependencies (3)
+  - other (1)
 
 ## [2.0.20] - 2026-12-03
 
@@ -569,7 +578,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Security
 
-[Unreleased]: https://github.com/kettle-dev/token-resolver/compare/v2.0.20...HEAD
+[Unreleased]: https://github.com/kettle-dev/token-resolver/compare/v2.0.21...HEAD
+[2.0.21]: https://github.com/kettle-dev/token-resolver/compare/v2.0.20...v2.0.21
+[2.0.21t]: https://github.com/kettle-dev/token-resolver/releases/tag/v2.0.21
 [2.0.20]: https://github.com/kettle-dev/token-resolver/compare/v2.0.19...v2.0.20
 [2.0.20t]: https://github.com/kettle-dev/token-resolver/releases/tag/v2.0.20
 [2.0.19]: https://github.com/kettle-dev/token-resolver/compare/v2.0.18...v2.0.19
