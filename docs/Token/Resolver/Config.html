@@ -165,6 +165,40 @@ initialization and implement #hash/#eql? for grammar caching.</p>
 
 
 </div>
+  
+    <h2>
+      Constant Summary
+      <small><a href="#" class="constants_summary_toggle">collapse</a></small>
+    </h2>
+
+    <dl class="constants">
+      
+        <dt id="VALID_PARSERS-constant" class="">VALID_PARSERS =
+          <div class="docstring">
+  <div class="discussion">
+    <p>Supported parser backends.</p>
+
+<ul>
+  <li><code>:parslet</code> (default): PEG-based Parslet parser with <code>pre</code>-delimiter<br />
+index skipping. Non-backtracking ordered-choice PEG semantics and full<br />
+Parslet <code>match(...)</code> compatibility.</li>
+  <li><code>:scanner</code>: Compiled <code>Regexp</code> scanner anchored at <code>pre</code> offsets.<br />
+Fastest option on large documents with many <code>pre</code> delimiter occurrences.</li>
+</ul>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+        </dt>
+        <dd><pre class="code"><span class='qsymbols_beg'>%i[</span><span class='tstring_content'>parslet</span><span class='words_sep'> </span><span class='tstring_content'>scanner</span><span class='tstring_end'>]</span></span><span class='period'>.</span><span class='id identifier rubyid_freeze'>freeze</span></pre></dd>
+      
+    </dl>
+  
+
 
 
 
@@ -222,6 +256,34 @@ initialization and implement #hash/#eql? for grammar caching.</p>
 
   
     <span class="summary_desc"><div class='inline'><p>Minimum number of segments for a valid token.</p>
+</div></span>
+  
+</li>
+
+    
+      <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#parser-instance_method" title="#parser (instance method)">#<strong>parser</strong>  &#x21d2; Symbol </a>
+    
+
+    
+  </span>
+  
+  
+  
+    
+      <span class="note title readonly">readonly</span>
+    
+    
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Parser backend (<code>:parslet</code> or <code>:scanner</code>, default: <code>:parslet</code>).</p>
 </div></span>
   
 </li>
@@ -443,7 +505,7 @@ initialization and implement #hash/#eql? for grammar caching.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(pre: &quot;{&quot;, post: &quot;}&quot;, separators: [&quot;|&quot;], min_segments: 2, max_segments: nil, segment_pattern: &quot;[A-Za-z0-9_]&quot;)  &#x21d2; Config </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(pre: &quot;{&quot;, post: &quot;}&quot;, separators: [&quot;|&quot;], min_segments: 2, max_segments: nil, segment_pattern: &quot;[A-Za-z0-9_]&quot;, parser: :parslet)  &#x21d2; Config </a>
     
 
     
@@ -498,7 +560,7 @@ initialization and implement #hash/#eql? for grammar caching.</p>
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(pre: &quot;{&quot;, post: &quot;}&quot;, separators: [&quot;|&quot;], min_segments: 2, max_segments: nil, segment_pattern: &quot;[A-Za-z0-9_]&quot;)  &#x21d2; <tt><span class='object_link'><a href="" title="Token::Resolver::Config (class)">Config</a></span></tt> 
+    #<strong>initialize</strong>(pre: &quot;{&quot;, post: &quot;}&quot;, separators: [&quot;|&quot;], min_segments: 2, max_segments: nil, segment_pattern: &quot;[A-Za-z0-9_]&quot;, parser: :parslet)  &#x21d2; <tt><span class='object_link'><a href="" title="Token::Resolver::Config (class)">Config</a></span></tt> 
   
 
   
@@ -625,6 +687,24 @@ characters (default: “[A-Za-z0-9_]”)</p>
       
     </li>
   
+    <li>
+      
+        <span class='name'>parser</span>
+      
+      
+        <span class='type'>(<tt>Symbol</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>:parslet</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>Parser backend: <code>:parslet</code> (default, PEG-first with pre-index<br />
+skipping) or <code>:scanner</code> (compiled Regexp scanner for maximum throughput)</p>
+</div>
+      
+    </li>
+  
 </ul>
 
 <p class="tag_title">Raises:</p>
@@ -651,24 +731,25 @@ characters (default: “[A-Za-z0-9_]”)</p>
       <pre class="lines">
 
 
-62
-63
-64
-65
-66
-67
-68
-69
-70
-71
-72
-73</pre>
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/token/resolver/config.rb', line 62</span>
+      <pre class="code"><span class="info file"># File 'lib/token/resolver/config.rb', line 76</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='label'>pre:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>{</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>post:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>}</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>separators:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>|</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='label'>min_segments:</span> <span class='int'>2</span><span class='comma'>,</span> <span class='label'>max_segments:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>segment_pattern:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>[A-Za-z0-9_]</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_validate!'>validate!</span><span class='lparen'>(</span><span class='id identifier rubyid_pre'>pre</span><span class='comma'>,</span> <span class='id identifier rubyid_post'>post</span><span class='comma'>,</span> <span class='id identifier rubyid_separators'>separators</span><span class='comma'>,</span> <span class='id identifier rubyid_min_segments'>min_segments</span><span class='comma'>,</span> <span class='id identifier rubyid_max_segments'>max_segments</span><span class='rparen'>)</span>
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='label'>pre:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>{</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>post:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>}</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>separators:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>|</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='label'>min_segments:</span> <span class='int'>2</span><span class='comma'>,</span> <span class='label'>max_segments:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>segment_pattern:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>[A-Za-z0-9_]</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>parser:</span> <span class='symbol'>:parslet</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_validate!'>validate!</span><span class='lparen'>(</span><span class='id identifier rubyid_pre'>pre</span><span class='comma'>,</span> <span class='id identifier rubyid_post'>post</span><span class='comma'>,</span> <span class='id identifier rubyid_separators'>separators</span><span class='comma'>,</span> <span class='id identifier rubyid_min_segments'>min_segments</span><span class='comma'>,</span> <span class='id identifier rubyid_max_segments'>max_segments</span><span class='comma'>,</span> <span class='id identifier rubyid_parser'>parser</span><span class='rparen'>)</span>
 
   <span class='ivar'>@pre</span> <span class='op'>=</span> <span class='id identifier rubyid_pre'>pre</span><span class='period'>.</span><span class='id identifier rubyid_dup'>dup</span><span class='period'>.</span><span class='id identifier rubyid_freeze'>freeze</span>
   <span class='ivar'>@post</span> <span class='op'>=</span> <span class='id identifier rubyid_post'>post</span><span class='period'>.</span><span class='id identifier rubyid_dup'>dup</span><span class='period'>.</span><span class='id identifier rubyid_freeze'>freeze</span>
@@ -676,6 +757,7 @@ characters (default: “[A-Za-z0-9_]”)</p>
   <span class='ivar'>@min_segments</span> <span class='op'>=</span> <span class='id identifier rubyid_min_segments'>min_segments</span>
   <span class='ivar'>@max_segments</span> <span class='op'>=</span> <span class='id identifier rubyid_max_segments'>max_segments</span>
   <span class='ivar'>@segment_pattern</span> <span class='op'>=</span> <span class='id identifier rubyid_segment_pattern'>segment_pattern</span><span class='period'>.</span><span class='id identifier rubyid_dup'>dup</span><span class='period'>.</span><span class='id identifier rubyid_freeze'>freeze</span>
+  <span class='ivar'>@parser</span> <span class='op'>=</span> <span class='id identifier rubyid_parser'>parser</span>
 
   <span class='id identifier rubyid_freeze'>freeze</span>
 <span class='kw'>end</span></pre>
@@ -801,6 +883,65 @@ characters (default: “[A-Za-z0-9_]”)</p>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_min_segments'>min_segments</span>
   <span class='ivar'>@min_segments</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      
+      <span id=""></span>
+      <div class="method_details ">
+  <h3 class="signature " id="parser-instance_method">
+  
+    #<strong>parser</strong>  &#x21d2; <tt>Symbol</tt>  <span class="extras">(readonly)</span>
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns Parser backend (<code>:parslet</code> or <code>:scanner</code>, default: <code>:parslet</code>).</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Symbol</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>Parser backend (<code>:parslet</code> or <code>:scanner</code>, default: <code>:parslet</code>)</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+61
+62
+63</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/token/resolver/config.rb', line 61</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_parser'>parser</span>
+  <span class='ivar'>@parser</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -973,12 +1114,12 @@ Default: <code>"[A-Za-z0-9_]"</code> (word characters — no spaces, no operator
       <pre class="lines">
 
 
-49
-50
-51</pre>
+58
+59
+60</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/token/resolver/config.rb', line 49</span>
+      <pre class="code"><span class="info file"># File 'lib/token/resolver/config.rb', line 58</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_segment_pattern'>segment_pattern</span>
   <span class='ivar'>@segment_pattern</span>
@@ -1099,12 +1240,12 @@ Default: <code>"[A-Za-z0-9_]"</code> (word characters — no spaces, no operator
       <pre class="lines">
 
 
-79
-80
-81</pre>
+94
+95
+96</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/token/resolver/config.rb', line 79</span>
+      <pre class="code"><span class="info file"># File 'lib/token/resolver/config.rb', line 94</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_default'>default</span>
   <span class='ivar'>@default</span> <span class='op'>||=</span> <span class='id identifier rubyid_new'>new</span> <span class='comment'># rubocop:disable ThreadSafety/ClassInstanceVariable
@@ -1177,19 +1318,20 @@ Default: <code>"[A-Za-z0-9_]"</code> (word characters — no spaces, no operator
       <pre class="lines">
 
 
-88
-89
-90
-91
-92
-93
-94
-95
-96
-97</pre>
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/token/resolver/config.rb', line 88</span>
+      <pre class="code"><span class="info file"># File 'lib/token/resolver/config.rb', line 103</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_eql?'>eql?</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>false</span> <span class='kw'>unless</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="" title="Token::Resolver::Config (class)">Config</a></span></span><span class='rparen'>)</span>
@@ -1199,7 +1341,8 @@ Default: <code>"[A-Za-z0-9_]"</code> (word characters — no spaces, no operator
     <span class='id identifier rubyid_separators'>separators</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_separators'>separators</span> <span class='op'>&amp;&amp;</span>
     <span class='id identifier rubyid_min_segments'>min_segments</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_min_segments'>min_segments</span> <span class='op'>&amp;&amp;</span>
     <span class='id identifier rubyid_max_segments'>max_segments</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_max_segments'>max_segments</span> <span class='op'>&amp;&amp;</span>
-    <span class='id identifier rubyid_segment_pattern'>segment_pattern</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_segment_pattern'>segment_pattern</span>
+    <span class='id identifier rubyid_segment_pattern'>segment_pattern</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_segment_pattern'>segment_pattern</span> <span class='op'>&amp;&amp;</span>
+    <span class='id identifier rubyid_parser'>parser</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_parser'>parser</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -1244,15 +1387,15 @@ Default: <code>"[A-Za-z0-9_]"</code> (word characters — no spaces, no operator
       <pre class="lines">
 
 
-104
-105
-106</pre>
+120
+121
+122</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/token/resolver/config.rb', line 104</span>
+      <pre class="code"><span class="info file"># File 'lib/token/resolver/config.rb', line 120</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hash'>hash</span>
-  <span class='lbracket'>[</span><span class='id identifier rubyid_pre'>pre</span><span class='comma'>,</span> <span class='id identifier rubyid_post'>post</span><span class='comma'>,</span> <span class='id identifier rubyid_separators'>separators</span><span class='comma'>,</span> <span class='id identifier rubyid_min_segments'>min_segments</span><span class='comma'>,</span> <span class='id identifier rubyid_max_segments'>max_segments</span><span class='comma'>,</span> <span class='id identifier rubyid_segment_pattern'>segment_pattern</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_hash'>hash</span>
+  <span class='lbracket'>[</span><span class='id identifier rubyid_pre'>pre</span><span class='comma'>,</span> <span class='id identifier rubyid_post'>post</span><span class='comma'>,</span> <span class='id identifier rubyid_separators'>separators</span><span class='comma'>,</span> <span class='id identifier rubyid_min_segments'>min_segments</span><span class='comma'>,</span> <span class='id identifier rubyid_max_segments'>max_segments</span><span class='comma'>,</span> <span class='id identifier rubyid_segment_pattern'>segment_pattern</span><span class='comma'>,</span> <span class='id identifier rubyid_parser'>parser</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_hash'>hash</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -1322,16 +1465,16 @@ Default: <code>"[A-Za-z0-9_]"</code> (word characters — no spaces, no operator
       <pre class="lines">
 
 
-114
-115
-116
-117
-118
-119
-120</pre>
+130
+131
+132
+133
+134
+135
+136</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/token/resolver/config.rb', line 114</span>
+      <pre class="code"><span class="info file"># File 'lib/token/resolver/config.rb', line 130</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_separator_at'>separator_at</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_index'>index</span> <span class='op'>&lt;</span> <span class='id identifier rubyid_separators'>separators</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span>

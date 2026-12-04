@@ -78,7 +78,7 @@
 <h2 id="-synopsis--">🌻 Synopsis <a href="https://discord.gg/3qme4XHNKN"><img alt="Galtzo FLOSS Logo by Aboling0, CC BY-SA 4.0" src="https://logos.galtzo.com/assets/images/galtzo-floss/avatar-128px.svg" width="8%" align="right"></a> <a href="https://ruby-toolbox.com"><img alt="ruby-lang Logo, Yukihiro Matsumoto, Ruby Visual Identity Team, CC BY-SA 2.5" src="https://logos.galtzo.com/assets/images/ruby-lang/avatar-128px.svg" width="8%" align="right"></a>
 </h2>
 
-<p>Token::Resolver is a configurable PEG-based token parser and resolver for structured token detection and replacement in arbitrary text.</p>
+<p>Token::Resolver is a configurable PEG-first token parser and resolver for structured token detection and replacement in arbitrary text, with an optional high-throughput compiled <code>Regexp</code> scanner (<code>parser: :scanner</code>).</p>
 
 <p>Detects structured tokens like <code>{KJ|GEM_NAME}</code> in any file format and resolves them against a replacement map. The token structure (delimiters, separators, segment count) is fully configurable.</p>
 
@@ -146,8 +146,50 @@ result = Token::Resolver.resolve(
       <td><code>"[A-Za-z0-9_]"</code></td>
       <td>Parslet character class for valid segment content</td>
     </tr>
+    <tr>
+      <td><code>parser</code></td>
+      <td><code>:parslet</code></td>
+      <td>Parser backend: <code>:parslet</code> (PEG-first with <code>pre</code>-index skipping) or <code>:scanner</code> (compiled <code>Regexp</code> scanner)</td>
+    </tr>
   </tbody>
 </table>
+
+<h3 id="choosing-a-parser-backend-parslet-vs-scanner">Choosing a Parser Backend (<code>:parslet</code> vs <code>:scanner</code>)</h3>
+
+<p><code>Token::Resolver</code> offers two parser backends selectable via <code>Config.new(parser: ...)</code>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Backend</th>
+      <th>How it works</th>
+      <th>Strengths</th>
+      <th>Trade-offs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+<code>:parslet</code> (default)</td>
+      <td>Uses <code>String#byteindex</code> to jump straight to <code>pre</code> delimiters in C, then parses each candidate token with the Parslet PEG grammar</td>
+      <td>Genuine non-backtracking ordered-choice PEG semantics (immune to catastrophic regex backtracking / ReDoS on complex custom <code>segment_pattern</code>s) and full Parslet <code>match(...)</code> compatibility</td>
+      <td>~2–5× slower than <code>:scanner</code> on large files with hundreds of non-token <code>pre</code> occurrences (still ~10–100× faster than naive character-by-character Parslet)</td>
+    </tr>
+    <tr>
+      <td><code>:scanner</code></td>
+      <td>Jumps to <code>pre</code> offsets and matches a cached compiled <code>Regexp</code> (falling back to <code>:parslet</code> on <code>RegexpError</code>)</td>
+      <td>Maximum throughput and lowest allocations (~100× faster than character-by-character Parslet) on large documents with many delimiter occurrences</td>
+      <td>Relies on Ruby’s <code>Regexp</code> engine (equivalent match set for standard character-class configs, without PEG’s non-backtracking guarantee on exotic custom patterns)</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre class="code language-ruby"><code class="language-ruby"># Default: PEG-first (Parslet with pre-delimiter index skipping)
+peg_config = Token::Resolver::Config.new(separators: [&quot;|&quot;, &quot;:&quot;])
+
+# Opt-in: pure compiled Regexp scanner for maximum throughput
+fast_config = Token::Resolver::Config.new(separators: [&quot;|&quot;, &quot;:&quot;], parser: :scanner)
+</code></pre>
 
 <h3 id="segment-character-constraints">Segment Character Constraints</h3>
 
@@ -300,7 +342,7 @@ appreciate it if you suggest to your company to become a kettle-dev sponsor.</st
     <tr>
       <td>Source</td>
       <td>
-<a href="https://gitlab.com/kettle-dev/token-resolver"><img src="https://img.shields.io/badge/GitLab-FBA326?style=for-the-badge&amp;logo=Gitlab&amp;logoColor=orange" alt="Source on GitLab.com"></a> <a href="https://codeberg.org/kettle-dev/token-resolver"><img src="https://img.shields.io/badge/CodeBerg-4893CC?style=for-the-badge&amp;logo=CodeBerg&amp;logoColor=blue" alt="Source on CodeBerg.org"></a> <a href="https://github.com/kettle-dev/token-resolver"><img src="https://img.shields.io/badge/GitHub-238636?style=for-the-badge&amp;logo=GitHub&amp;logoColor=green" alt="Source on GitHub.com"></a> <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><img src="https://img.shields.io/badge/KLOC-0.305-FFDD67.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=blue" alt="The best SHA: dQw4w9WgXcQ!"></a>
+<a href="https://gitlab.com/kettle-dev/token-resolver"><img src="https://img.shields.io/badge/GitLab-FBA326?style=for-the-badge&amp;logo=Gitlab&amp;logoColor=orange" alt="Source on GitLab.com"></a> <a href="https://codeberg.org/kettle-dev/token-resolver"><img src="https://img.shields.io/badge/CodeBerg-4893CC?style=for-the-badge&amp;logo=CodeBerg&amp;logoColor=blue" alt="Source on CodeBerg.org"></a> <a href="https://github.com/kettle-dev/token-resolver"><img src="https://img.shields.io/badge/GitHub-238636?style=for-the-badge&amp;logo=GitHub&amp;logoColor=green" alt="Source on GitHub.com"></a> <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><img src="https://img.shields.io/badge/KLOC-0.336-FFDD67.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=blue" alt="The best SHA: dQw4w9WgXcQ!"></a>
 </td>
     </tr>
     <tr>
@@ -592,7 +634,7 @@ If you sign up with <a href="https://go.cloudroom.dev/u9f53f181a">my referral li
 <p>| Field | Value |<br>
 |—|—|<br>
 | Package | token-resolver |<br>
-| Description | 🪙 Token::Resolver provides configurable PEG-based (parslet) parsing and resolution of structured tokens (e.g., {KJ|GEM_NAME}) in arbitrary text. Useful for template ETL pipelines where tokens in template files must be resolved before format-specific merging. |<br>
+| Description | 🪙 Token::Resolver provides configurable PEG-first (parslet) parsing and resolution of structured tokens (e.g., {KJ|GEM_NAME}) in arbitrary text, with an optional high-throughput compiled Regexp scanner (<code>parser: :scanner</code>). Useful for template ETL pipelines where tokens in template files must be resolved before format-specific merging. |<br>
 | Homepage | https://github.com/kettle-dev/token-resolver |<br>
 | Source | https://github.com/kettle-dev/token-resolver |<br>
 | License | <code>AGPL-3.0-only</code> OR <code>PolyForm-Small-Business-1.0.0</code> |<br>

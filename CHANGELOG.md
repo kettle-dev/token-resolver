@@ -20,11 +20,7 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
-- Selectable `parser:` option on `Token::Resolver::Config` (`:parslet` default, `:scanner` opt-in compiled `Regexp` scanner)
-
 ### Changed
-
-- Restore PEG (`parser: :parslet`) as the default backend with zero-copy `pre`-delimiter byte-index skipping so plain prose is skipped in C while candidate tokens are parsed by Parslet
 
 ### Deprecated
 
@@ -33,6 +29,21 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 ### Security
+
+## [2.0.20] - 2026-12-03
+
+- TAG: [v2.0.20][2.0.20t]
+- COVERAGE: 99.70% -- 335/336 lines in 11 files
+- BRANCH COVERAGE: 96.51% -- 83/86 branches in 11 files
+- 98.48% documented
+
+### Added
+
+- Selectable `parser:` option on `Token::Resolver::Config` (`:parslet` default, `:scanner` opt-in compiled `Regexp` scanner)
+
+### Changed
+
+- Restore PEG (`parser: :parslet`) as the default backend with zero-copy `pre`-delimiter byte-index skipping so plain prose is skipped in C while candidate tokens are parsed by Parslet
 
 ## [2.0.19] - 2026-12-03
 
@@ -554,7 +565,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Security
 
-[Unreleased]: https://github.com/kettle-dev/token-resolver/compare/v2.0.19...HEAD
+[Unreleased]: https://github.com/kettle-dev/token-resolver/compare/v2.0.20...HEAD
+[2.0.20]: https://github.com/kettle-dev/token-resolver/compare/v2.0.19...v2.0.20
+[2.0.20t]: https://github.com/kettle-dev/token-resolver/releases/tag/v2.0.20
 [2.0.19]: https://github.com/kettle-dev/token-resolver/compare/v2.0.18...v2.0.19
 [2.0.19t]: https://github.com/kettle-dev/token-resolver/releases/tag/v2.0.19
 [2.0.18]: https://github.com/kettle-dev/token-resolver/compare/v2.0.17...v2.0.18

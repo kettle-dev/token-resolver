@@ -165,6 +165,29 @@ and coalesces adjacent Text nodes into single nodes.</p>
 </li>
 
       
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#extract_segments-class_method" title="extract_segments (class method)">.<strong>extract_segments</strong>(token_data)  &#x21d2; Array&lt;String&gt; </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Extract segment strings from a flattened parslet token capture.</p>
+</div></span>
+  
+</li>
+
+      
     </ul>
     
   
@@ -272,6 +295,122 @@ and coalesces adjacent Text nodes into single nodes.</p>
 
   <span class='comment'># Coalesce adjacent Text nodes
 </span>  <span class='id identifier rubyid_coalesce'>coalesce</span><span class='lparen'>(</span><span class='id identifier rubyid_raw_nodes'>raw_nodes</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="extract_segments-class_method">
+  
+    .<strong>extract_segments</strong>(token_data)  &#x21d2; <tt>Array&lt;String&gt;</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Extract segment strings from a flattened parslet token capture.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>token_data</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>, <tt>Array</tt>, <tt>Object</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>Flattened token capture from Parslet</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Array&lt;String&gt;</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>Extracted segment strings</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/token/resolver/transform.rb', line 39</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_extract_segments'>extract_segments</span><span class='lparen'>(</span><span class='id identifier rubyid_token_data'>token_data</span><span class='rparen'>)</span>
+  <span class='comment'># Parslet returns different structures depending on repetition:
+</span>  <span class='comment'># - Single segment match: {:seg =&gt; &quot;value&quot;}
+</span>  <span class='comment'># - Multiple segments: [{:seg =&gt; &quot;val1&quot;}, {:seg =&gt; &quot;val2&quot;}] or {:seg =&gt; [...]}
+</span>  <span class='kw'>case</span> <span class='id identifier rubyid_token_data'>token_data</span>
+  <span class='kw'>when</span> <span class='const'>Hash</span>
+    <span class='kw'>if</span> <span class='id identifier rubyid_token_data'>token_data</span><span class='lbracket'>[</span><span class='symbol'>:seg</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Array</span><span class='rparen'>)</span>
+      <span class='id identifier rubyid_token_data'>token_data</span><span class='lbracket'>[</span><span class='symbol'>:seg</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_s'>s</span><span class='op'>|</span> <span class='id identifier rubyid_slice_to_s'>slice_to_s</span><span class='lparen'>(</span><span class='id identifier rubyid_s'>s</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
+    <span class='kw'>else</span>
+      <span class='lbracket'>[</span><span class='id identifier rubyid_slice_to_s'>slice_to_s</span><span class='lparen'>(</span><span class='id identifier rubyid_token_data'>token_data</span><span class='lbracket'>[</span><span class='symbol'>:seg</span><span class='rbracket'>]</span><span class='rparen'>)</span><span class='rbracket'>]</span>
+    <span class='kw'>end</span>
+  <span class='kw'>when</span> <span class='const'>Array</span>
+    <span class='id identifier rubyid_token_data'>token_data</span><span class='period'>.</span><span class='id identifier rubyid_flat_map'>flat_map</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_item'>item</span><span class='op'>|</span>
+      <span class='kw'>if</span> <span class='id identifier rubyid_item'>item</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Hash</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_item'>item</span><span class='period'>.</span><span class='id identifier rubyid_key?'>key?</span><span class='lparen'>(</span><span class='symbol'>:seg</span><span class='rparen'>)</span>
+        <span class='lbracket'>[</span><span class='id identifier rubyid_slice_to_s'>slice_to_s</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='lbracket'>[</span><span class='symbol'>:seg</span><span class='rbracket'>]</span><span class='rparen'>)</span><span class='rbracket'>]</span>
+      <span class='kw'>else</span>
+        <span class='lbracket'>[</span><span class='id identifier rubyid_slice_to_s'>slice_to_s</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='rbracket'>]</span>
+      <span class='kw'>end</span>
+    <span class='rbrace'>}</span>
+  <span class='kw'>else</span>
+    <span class='lbracket'>[</span><span class='id identifier rubyid_slice_to_s'>slice_to_s</span><span class='lparen'>(</span><span class='id identifier rubyid_token_data'>token_data</span><span class='rparen'>)</span><span class='rbracket'>]</span>
+  <span class='kw'>end</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
