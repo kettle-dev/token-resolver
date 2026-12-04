@@ -20,7 +20,11 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- Selectable `parser:` option on `Token::Resolver::Config` (`:parslet` default, `:scanner` opt-in compiled `Regexp` scanner)
+
 ### Changed
+
+- Restore PEG (`parser: :parslet`) as the default backend with zero-copy `pre`-delimiter byte-index skipping so plain prose is skipped in C while candidate tokens are parsed by Parslet
 
 ### Deprecated
 
@@ -46,7 +50,7 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- Keep PEG (`parser: :parslet`) as the default backend with zero-copy `pre`-delimiter byte-index skipping so plain prose is skipped in C while candidate tokens are parsed by Parslet, and add an opt-in pure compiled `Regexp` scanner (`Config.new(parser: :scanner)`) for maximum throughput
+- Replace per-character Parslet scanning in `Token::Resolver::Document` with a compiled `Regexp` scanner (keeping Parslet as a `RegexpError` fallback), cutting parse+resolve CPU time by ~100× and allocations by ~80×
 - [kc] kettle-jem/template: updated 19 project files since the last release:
   - code and tests (1)
   - dependencies (10)
