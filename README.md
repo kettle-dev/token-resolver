@@ -16,7 +16,7 @@
 
 ## 🌻 Synopsis <a href="https://discord.gg/3qme4XHNKN"><img alt="Galtzo FLOSS Logo by Aboling0, CC BY-SA 4.0" src="https://logos.galtzo.com/assets/images/galtzo-floss/avatar-128px.svg" width="8%" align="right"/></a> <a href="https://ruby-toolbox.com"><img alt="ruby-lang Logo, Yukihiro Matsumoto, Ruby Visual Identity Team, CC BY-SA 2.5" src="https://logos.galtzo.com/assets/images/ruby-lang/avatar-128px.svg" width="8%" align="right"/></a>
 
-Token::Resolver is a configurable PEG-based token parser and resolver for structured token detection and replacement in arbitrary text.
+Token::Resolver is a configurable PEG-first token parser and resolver for structured token detection and replacement in arbitrary text, with an optional high-throughput compiled `Regexp` scanner (`parser: :scanner`).
 
 Detects structured tokens like `{KJ|GEM_NAME}` in any file format and resolves them against a replacement map. The token structure (delimiters, separators, segment count) is fully configurable.
 
@@ -55,6 +55,24 @@ gem install token-resolver
 | `min_segments`    | `2`                 | Minimum segments for a valid token                 |
 | `max_segments`    | `nil`               | Maximum segments (`nil` = unlimited)               |
 | `segment_pattern` | `"[A-Za-z0-9_]"`    | Parslet character class for valid segment content  |
+| `parser`          | `:parslet`          | Parser backend: `:parslet` (PEG-first with `pre`-index skipping) or `:scanner` (compiled `Regexp` scanner) |
+
+### Choosing a Parser Backend (`:parslet` vs `:scanner`)
+
+`Token::Resolver` offers two parser backends selectable via `Config.new(parser: ...)`:
+
+| Backend             | How it works                                                             | Strengths                                                                                                           | Trade-offs                                                                                   |
+|---------------------|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
+| `:parslet` (default)| Uses `String#byteindex` to jump straight to `pre` delimiters in C, then parses each candidate token with the Parslet PEG grammar | Genuine non-backtracking ordered-choice PEG semantics (immune to catastrophic regex backtracking / ReDoS on complex custom `segment_pattern`s) and full Parslet `match(...)` compatibility | ~2–5× slower than `:scanner` on large files with hundreds of non-token `pre` occurrences (still ~10–100× faster than naive character-by-character Parslet) |
+| `:scanner`          | Jumps to `pre` offsets and matches a cached compiled `Regexp` (falling back to `:parslet` on `RegexpError`) | Maximum throughput and lowest allocations (~100× faster than character-by-character Parslet) on large documents with many delimiter occurrences | Relies on Ruby's `Regexp` engine (equivalent match set for standard character-class configs, without PEG's non-backtracking guarantee on exotic custom patterns) |
+
+```ruby
+# Default: PEG-first (Parslet with pre-delimiter index skipping)
+peg_config = Token::Resolver::Config.new(separators: ["|", ":"])
+
+# Opt-in: pure compiled Regexp scanner for maximum throughput
+fast_config = Token::Resolver::Config.new(separators: ["|", ":"], parser: :scanner)
+```
 
 ### Segment Character Constraints
 
@@ -530,7 +548,7 @@ Thanks for RTFM. ☺️
 | Field | Value |
 |---|---|
 | Package | token-resolver |
-| Description | 🪙 Token::Resolver provides configurable PEG-based (parslet) parsing and resolution of structured tokens (e.g., {KJ\|GEM_NAME}) in arbitrary text. Useful for template ETL pipelines where tokens in template files must be resolved before format-specific merging. |
+| Description | 🪙 Token::Resolver provides configurable PEG-first (parslet) parsing and resolution of structured tokens (e.g., {KJ\|GEM_NAME}) in arbitrary text, with an optional high-throughput compiled Regexp scanner (`parser: :scanner`). Useful for template ETL pipelines where tokens in template files must be resolved before format-specific merging. |
 | Homepage | https://github.com/kettle-dev/token-resolver |
 | Source | https://github.com/kettle-dev/token-resolver |
 | License | `AGPL-3.0-only` OR `PolyForm-Small-Business-1.0.0` |

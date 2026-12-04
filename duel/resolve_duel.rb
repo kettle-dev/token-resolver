@@ -23,19 +23,28 @@ setup do
   MARKDOWN
 
   @config = Token::Resolver::Config.new(separators: ["|", ":"])
+  @scanner_config = Token::Resolver::Config.new(separators: ["|", ":"], parser: :scanner)
   @template = section * 20
   @document = Token::Resolver::Document.new(@template, config: @config)
   @resolver = Token::Resolver::Resolve.new
 end
 
-duel "document: parse template" do
+duel "document: parse template (parslet)" do
   Token::Resolver::Document.new(@template, config: @config)
+end
+
+duel "document: parse template (scanner)" do
+  Token::Resolver::Document.new(@template, config: @scanner_config)
 end
 
 duel "resolve: parsed document" do
   @resolver.resolve(@document, @replacements)
 end
 
-duel "resolve: parse and resolve" do
+duel "resolve: parse and resolve (parslet)" do
   @resolver.resolve(Token::Resolver::Document.new(@template, config: @config), @replacements)
+end
+
+duel "resolve: parse and resolve (scanner)" do
+  @resolver.resolve(Token::Resolver::Document.new(@template, config: @scanner_config), @replacements)
 end

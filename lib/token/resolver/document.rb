@@ -4,8 +4,11 @@ module Token
   module Resolver
     # Parses input text and provides access to the resulting text and token nodes.
     #
-    # Document is the primary public API for parsing. It uses Grammar to parse
-    # the input and Transform to convert the parse tree into node objects.
+    # Document is the primary public API for parsing. By default (`parser: :parslet`)
+    # it uses a PEG-first Parslet Grammar with `pre`-delimiter byte-index skipping so
+    # plain prose is skipped in C while every candidate token is parsed by Parslet's
+    # PEG rules. Set `Config.new(parser: :scanner)` to use the pure compiled `Regexp`
+    # scanner for maximum throughput on large documents with many delimiter occurrences.
     #
     # @example Basic usage
     #   doc = Token::Resolver::Document.new("Hello {KJ|NAME}!")
@@ -101,6 +104,14 @@ module Token
         # Fast-path: if input doesn't contain the pre delimiter, no tokens possible
         return [Node::Text.new(input)] if input.nil? || input.empty? || !input.include?(@config.pre)
 
+        if @config.parser == :scanner
+          parse_with_scanner(input)
+        else
+          parse_with_parslet(input)
+        end
+      end
+
+      def parse_with_scanner(input)
         scan(input)
       rescue RegexpError
         # Fallback to Parslet if a custom segment_pattern isn't directly embeddable
@@ -108,12 +119,42 @@ module Token
       end
 
       def parse_with_parslet(input)
-        parser_class = Grammar.build(@config)
-        tree = parser_class.new.parse(input)
+        parser = Grammar.build(@config).new
+        return parse_indexed_parslet(input, parser.token) if parser.respond_to?(:token)
+
+        tree = parser.parse(input)
         Transform.apply(tree, @config)
       rescue Parslet::ParseFailed
         # Grammar should never fail, but if it does, treat entire input as text
         [Node::Text.new(input)]
+      end
+
+      def parse_indexed_parslet(input, token_atom)
+        pre = @config.pre
+        pre_step = pre.chr.bytesize
+        nodes = []
+        text_start = 0
+        search_pos = 0
+        len = input.bytesize
+        source = Parslet::Source.new(input)
+        context = Parslet::Atoms::Context.new
+
+        while search_pos < len && (hit = input.byteindex(pre, search_pos))
+          source.bytepos = hit
+          success, value = token_atom.apply(source, context, false)
+          if success
+            nodes << Node::Text.new(input.byteslice(text_start, hit - text_start)) if hit > text_start
+            segments = Transform.extract_segments(token_atom.flatten(value))
+            nodes << Node::Token.new(segments, @config)
+            text_start = source.bytepos
+            search_pos = text_start
+          else
+            search_pos = hit + pre_step
+          end
+        end
+
+        nodes << Node::Text.new(input.byteslice(text_start, len - text_start)) if text_start < len
+        nodes
       end
 
       def scan(input)

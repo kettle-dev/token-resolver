@@ -12,8 +12,8 @@ Gem::Specification.new do |spec|
   spec.authors = ["Peter H. Boling"]
   spec.email = ["floss@galtzo.com"]
 
-  spec.summary = "🪙 Configurable PEG-based token parser and resolver for structured token detection and replacement in arbitrary text"
-  spec.description = "🪙 Token::Resolver provides configurable PEG-based (parslet) parsing and resolution of structured tokens (e.g., {KJ|GEM_NAME}) in arbitrary text. Useful for template ETL pipelines where tokens in template files must be resolved before format-specific merging."
+  spec.summary = "🪙 Configurable PEG-first token parser and resolver with optional compiled Regexp scanner"
+  spec.description = "🪙 Token::Resolver provides configurable PEG-first (parslet) parsing and resolution of structured tokens (e.g., {KJ|GEM_NAME}) in arbitrary text, with an optional high-throughput compiled Regexp scanner (`parser: :scanner`). Useful for template ETL pipelines where tokens in template files must be resolved before format-specific merging."
   spec.homepage = "https://github.com/kettle-dev/token-resolver"
   spec.licenses = ["AGPL-3.0-only", "PolyForm-Small-Business-1.0.0"]
   spec.required_ruby_version = ">= 3.2.0"

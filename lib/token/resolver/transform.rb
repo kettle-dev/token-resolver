@@ -32,26 +32,10 @@ module Token
           coalesce(raw_nodes)
         end
 
-        private
-
-        def convert_entry(entry, config)
-          if entry.key?(:token)
-            convert_token(entry[:token], config)
-          elsif entry.key?(:text)
-            Node::Text.new(slice_to_s(entry[:text]))
-          else
-            # Shouldn't happen with our grammar, but be safe
-            Node::Text.new(entry.to_s)
-          end
-        end
-
-        def convert_token(token_data, config)
-          # token_data contains :seg captures
-          # It can be a single seg hash or an array of seg hashes
-          segments = extract_segments(token_data)
-          Node::Token.new(segments, config)
-        end
-
+        # Extract segment strings from a flattened parslet token capture.
+        #
+        # @param token_data [Hash, Array, Object] Flattened token capture from Parslet
+        # @return [Array<String>] Extracted segment strings
         def extract_segments(token_data)
           # Parslet returns different structures depending on repetition:
           # - Single segment match: {:seg => "value"}
@@ -74,6 +58,26 @@ module Token
           else
             [slice_to_s(token_data)]
           end
+        end
+
+        private
+
+        def convert_entry(entry, config)
+          if entry.key?(:token)
+            convert_token(entry[:token], config)
+          elsif entry.key?(:text)
+            Node::Text.new(slice_to_s(entry[:text]))
+          else
+            # Shouldn't happen with our grammar, but be safe
+            Node::Text.new(entry.to_s)
+          end
+        end
+
+        def convert_token(token_data, config)
+          # token_data contains :seg captures
+          # It can be a single seg hash or an array of seg hashes
+          segments = extract_segments(token_data)
+          Node::Token.new(segments, config)
         end
 
         def slice_to_s(value)

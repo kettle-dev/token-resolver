@@ -101,6 +101,15 @@ RSpec.describe Token::Resolver::Config do
     it "raises on non-integer max_segments" do
       expect { described_class.new(max_segments: 1.5) }.to raise_error(ArgumentError, /max_segments must be/)
     end
+
+    it "defaults parser to :parslet and accepts :scanner" do
+      expect(described_class.new.parser).to eq(:parslet)
+      expect(described_class.new(parser: :scanner).parser).to eq(:scanner)
+    end
+
+    it "raises on unknown parser" do
+      expect { described_class.new(parser: :regex) }.to raise_error(ArgumentError, /parser must be one of/)
+    end
   end
 
   describe "#separator_at" do
@@ -146,6 +155,7 @@ RSpec.describe Token::Resolver::Config do
       a = described_class.new(pre: "{")
       b = described_class.new(pre: "<<")
       expect(a).not_to eql(b)
+      expect(described_class.new(parser: :parslet)).not_to eql(described_class.new(parser: :scanner))
     end
 
     it "does not equal unrelated objects" do

@@ -43,10 +43,22 @@ module Token
       # @return [Integer, nil] Maximum number of segments (nil = unlimited)
       attr_reader :max_segments
 
+      # Supported parser backends.
+      #
+      # - `:parslet` (default): PEG-based Parslet parser with `pre`-delimiter
+      #   index skipping. Non-backtracking ordered-choice PEG semantics and full
+      #   Parslet `match(...)` compatibility.
+      # - `:scanner`: Compiled `Regexp` scanner anchored at `pre` offsets.
+      #   Fastest option on large documents with many `pre` delimiter occurrences.
+      VALID_PARSERS = %i[parslet scanner].freeze
+
       # @return [String] Parslet-compatible character class for segment content.
       #   Only characters matching this pattern are valid inside a token segment.
       #   Default: `"[A-Za-z0-9_]"` (word characters — no spaces, no operators).
       attr_reader :segment_pattern
+
+      # @return [Symbol] Parser backend (`:parslet` or `:scanner`, default: `:parslet`)
+      attr_reader :parser
 
       # Create a new Config.
       #
@@ -57,10 +69,12 @@ module Token
       # @param max_segments [Integer, nil] Maximum segment count (default: nil)
       # @param segment_pattern [String] Parslet match() character class for valid segment
       #   characters (default: "[A-Za-z0-9_]")
+      # @param parser [Symbol] Parser backend: `:parslet` (default, PEG-first with pre-index
+      #   skipping) or `:scanner` (compiled Regexp scanner for maximum throughput)
       #
       # @raise [ArgumentError] If any delimiter is empty or constraints are invalid
-      def initialize(pre: "{", post: "}", separators: ["|"], min_segments: 2, max_segments: nil, segment_pattern: "[A-Za-z0-9_]")
-        validate!(pre, post, separators, min_segments, max_segments)
+      def initialize(pre: "{", post: "}", separators: ["|"], min_segments: 2, max_segments: nil, segment_pattern: "[A-Za-z0-9_]", parser: :parslet)
+        validate!(pre, post, separators, min_segments, max_segments, parser)
 
         @pre = pre.dup.freeze
         @post = post.dup.freeze
@@ -68,6 +82,7 @@ module Token
         @min_segments = min_segments
         @max_segments = max_segments
         @segment_pattern = segment_pattern.dup.freeze
+        @parser = parser
 
         freeze
       end
@@ -93,7 +108,8 @@ module Token
           separators == other.separators &&
           min_segments == other.min_segments &&
           max_segments == other.max_segments &&
-          segment_pattern == other.segment_pattern
+          segment_pattern == other.segment_pattern &&
+          parser == other.parser
       end
 
       alias_method :==, :eql?
@@ -102,7 +118,7 @@ module Token
       #
       # @return [Integer]
       def hash
-        [pre, post, separators, min_segments, max_segments, segment_pattern].hash
+        [pre, post, separators, min_segments, max_segments, segment_pattern, parser].hash
       end
 
       # Get the separator for a given boundary index.
@@ -121,7 +137,7 @@ module Token
 
       private
 
-      def validate!(pre, post, separators, min_segments, max_segments)
+      def validate!(pre, post, separators, min_segments, max_segments, parser)
         raise ArgumentError, "pre must be a non-empty String" unless pre.is_a?(String) && !pre.empty?
         raise ArgumentError, "post must be a non-empty String" unless post.is_a?(String) && !post.empty?
         raise ArgumentError, "separators must be a non-empty Array" unless separators.is_a?(Array) && !separators.empty?
@@ -135,6 +151,10 @@ module Token
         if max_segments
           raise ArgumentError, "max_segments must be a positive Integer" unless max_segments.is_a?(Integer) && max_segments >= 1
           raise ArgumentError, "max_segments (#{max_segments}) must be >= min_segments (#{min_segments})" if max_segments < min_segments
+        end
+
+        unless VALID_PARSERS.include?(parser)
+          raise ArgumentError, "parser must be one of #{VALID_PARSERS.inspect}, got #{parser.inspect}"
         end
       end
     end

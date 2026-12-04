@@ -107,14 +107,13 @@ RSpec.describe Token::Resolver::Document do
       expect(doc.text_only?).to be true
     end
 
-    it "falls back to text when scanner and parslet cannot parse input" do
+    it "falls back to text when parslet cannot parse input" do
       parser_class = Class.new do
         def parse(_input)
           raise Parslet::ParseFailed, "parse failed"
         end
       end
 
-      allow(described_class).to receive(:compiled_patterns).and_raise(RegexpError, "unsupported pattern")
       allow(Token::Resolver::Grammar).to receive(:build).and_return(parser_class)
 
       doc = described_class.new("{KJ|NAME}", config: config)
@@ -122,6 +121,43 @@ RSpec.describe Token::Resolver::Document do
       expect(doc.nodes.length).to eq(1)
       expect(doc.nodes[0]).to be_a(Token::Resolver::Node::Text)
       expect(doc.to_s).to eq("{KJ|NAME}")
+    end
+
+    it "falls back to parslet when scanner raises RegexpError" do
+      scanner_config = Token::Resolver::Config.new(parser: :scanner)
+      allow(described_class).to receive(:compiled_patterns).and_raise(RegexpError, "unsupported pattern")
+
+      doc = described_class.new("Hello {KJ|NAME}!", config: scanner_config)
+
+      expect(doc.token_keys).to eq(["KJ|NAME"])
+      expect(doc.to_s).to eq("Hello {KJ|NAME}!")
+    end
+
+    it "produces identical results across :parslet and :scanner backends" do
+      samples = [
+        [
+          Token::Resolver::Config.new(parser: :parslet),
+          Token::Resolver::Config.new(parser: :scanner),
+          "Prose 💎 {nope} {KJ|A} and {KJ|B|C}!"
+        ],
+        [
+          Token::Resolver::Config.new(pre: "<<", post: ">>", separators: [":"], parser: :parslet),
+          Token::Resolver::Config.new(pre: "<<", post: ">>", separators: [":"], parser: :scanner),
+          "<<<FOO:BAR>> <<bad>>"
+        ],
+        [
+          Token::Resolver::Config.new(pre: "«", post: "»", separators: ["|"], parser: :parslet),
+          Token::Resolver::Config.new(pre: "«", post: "»", separators: ["|"], parser: :scanner),
+          "hi «A|B» and «nope»"
+        ]
+      ]
+
+      samples.each do |peg_cfg, scan_cfg, input|
+        peg_doc = described_class.new(input, config: peg_cfg)
+        scan_doc = described_class.new(input, config: scan_cfg)
+        expect(scan_doc.nodes.map { |n| [n.class, n.to_s] }).to eq(peg_doc.nodes.map { |n| [n.class, n.to_s] })
+        expect(peg_doc.to_s).to eq(input)
+      end
     end
   end
 
