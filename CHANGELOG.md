@@ -22,6 +22,23 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [2.0.23] - 2026-12-06
+
+- TAG: [v2.0.23][2.0.23t]
+- COVERAGE: 99.70% -- 335/336 lines in 11 files
+- BRANCH COVERAGE: 96.51% -- 83/86 branches in 11 files
+- 98.48% documented
+
+### Changed
+
 - [kc] kettle-jem/template: updated 27 project files since the last release:
   - code and tests (1)
   - dependencies (10)
@@ -30,14 +47,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - kettle-jem-template-20261204-002 - Gated the `AGENTS.md` `autoload` loading
   guidance on Ruby `>= 3.2` (and single-threaded CLIs), recommending eager `require_relative` (`require` on `< 1.9.2`) for multi-threaded `< 3.2` or TruffleRuby libraries.
-
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
 
 ## [2.0.22] - 2026-12-04
 
@@ -604,7 +613,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Security
 
-[Unreleased]: https://github.com/kettle-dev/token-resolver/compare/v2.0.22...HEAD
+[Unreleased]: https://github.com/kettle-dev/token-resolver/compare/v2.0.23...HEAD
+[2.0.23]: https://github.com/kettle-dev/token-resolver/compare/v2.0.22...v2.0.23
+[2.0.23t]: https://github.com/kettle-dev/token-resolver/releases/tag/v2.0.23
 [2.0.22]: https://github.com/kettle-dev/token-resolver/compare/v2.0.21...v2.0.22
 [2.0.22t]: https://github.com/kettle-dev/token-resolver/releases/tag/v2.0.22
 [2.0.21]: https://github.com/kettle-dev/token-resolver/compare/v2.0.20...v2.0.21
