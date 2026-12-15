@@ -10,7 +10,7 @@ GIT
 PATH
   remote: .
   specs:
-    token-resolver (2.0.24)
+    token-resolver (2.0.25)
       parslet (~> 2.0)
       version_gem (~> 1.1, >= 1.1.17)
 
@@ -863,7 +863,7 @@ CHECKSUMS
   thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
   timecop (0.9.12) sha256=f6848df2b1c54a3a4172db519f00c5cccd8e7ca91670f7940217b67f998b6ce7
   timecop-rspec (1.0.4) sha256=1735a6f5802f34894c2a93163b8913f2d857fdd40ee6ffd90fcd9b42e2fe4826
-  token-resolver (2.0.24)
+  token-resolver (2.0.25)
   toml-merge (8.0.4) sha256=353a790eb4596006da348640d4711813103fc244f8af5627b7c2a94352b3b490
   toml-rb (4.2.2) sha256=b41cf36117bafab84c72017697ab49fe49a065e2bcfa6dffb704389fb7b0a60a
   tree_haver (8.0.4) sha256=4c231f7e26b64c948eabaf201798340d03b54b2b07e5585be95b3fb360066987
