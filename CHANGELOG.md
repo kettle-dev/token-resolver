@@ -22,6 +22,23 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [2.0.25] - 2026-12-15
+
+- TAG: [v2.0.25][2.0.25t]
+- COVERAGE: 99.70% -- 335/336 lines in 11 files
+- BRANCH COVERAGE: 96.51% -- 83/86 branches in 11 files
+- 98.48% documented
+
+### Changed
+
 - [kc] kettle-jem/template: updated 13 project files since the last release:
   - code and tests (1)
   - dependencies (7)
@@ -29,10 +46,6 @@ Please file a bug if you notice a violation of semantic versioning.
   - other (3)
 
 - kettle-jem-template-20261212-003 - Update the generated Discord notifier workflow to pin sarisia/actions-status-discord v1.17.0.
-
-### Deprecated
-
-### Removed
 
 ### Fixed
 
@@ -45,8 +58,6 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261213-001 - `.gitignore` no longer ignores the main `Gemfile.lock`: templating removes legacy `Gemfile.lock`, `/Gemfile.lock`, and `**/Gemfile.lock` rules, because the lockfile must be committed.
 
 - kettle-jem-template-20261213-002 - Direct-sibling Gemfile wiring now covers sibling gems checked out in a directory with a different name (for example the `ruby-openid` gem in `ruby-openid2/`), passing nomono a `subdirs:` map, so the family `*_DEV` variable resolves them locally.
-
-### Security
 
 ## [2.0.24] - 2026-12-12
 
@@ -676,7 +687,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Security
 
-[Unreleased]: https://github.com/kettle-dev/token-resolver/compare/v2.0.24...HEAD
+[Unreleased]: https://github.com/kettle-dev/token-resolver/compare/v2.0.25...HEAD
+[2.0.25]: https://github.com/kettle-dev/token-resolver/compare/v2.0.24...v2.0.25
+[2.0.25t]: https://github.com/kettle-dev/token-resolver/releases/tag/v2.0.25
 [2.0.24]: https://github.com/kettle-dev/token-resolver/compare/v2.0.23...v2.0.24
 [2.0.24t]: https://github.com/kettle-dev/token-resolver/releases/tag/v2.0.24
 [2.0.23]: https://github.com/kettle-dev/token-resolver/compare/v2.0.22...v2.0.23

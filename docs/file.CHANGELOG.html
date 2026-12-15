@@ -145,7 +145,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 and <a href="https://tom.preston-werner.com/2022/05/23/major-version-numbers-are-not-sacred.html">yes</a>, platform and engine support are part of the <a href="https://github.com/semver/semver/issues/716#issuecomment-869336139">public API</a>.<br>
 Please file a bug if you notice a violation of semantic versioning.</p>
 
-<h2 id="unreleased"><a href="https://github.com/kettle-dev/token-resolver/compare/v2.0.24...HEAD">Unreleased</a></h2>
+<h2 id="unreleased"><a href="https://github.com/kettle-dev/token-resolver/compare/v2.0.25...HEAD">Unreleased</a></h2>
 
 <h3 id="added">Added</h3>
 
@@ -158,6 +158,51 @@ Please file a bug if you notice a violation of semantic versioning.</p>
 <h3 id="fixed">Fixed</h3>
 
 <h3 id="security">Security</h3>
+
+<h2 id="2025---2026-12-15">
+<a href="https://github.com/kettle-dev/token-resolver/compare/v2.0.24...v2.0.25">2.0.25</a> - 2026-12-15</h2>
+
+<ul>
+  <li>TAG: <a href="https://github.com/kettle-dev/token-resolver/releases/tag/v2.0.25">v2.0.25</a>
+</li>
+  <li>COVERAGE: 99.70% – 335/336 lines in 11 files</li>
+  <li>BRANCH COVERAGE: 96.51% – 83/86 branches in 11 files</li>
+  <li>98.48% documented</li>
+</ul>
+
+<h3 id="changed-1">Changed</h3>
+
+<ul>
+  <li>[kc] kettle-jem/template: updated 13 project files since the last release:
+    <ul>
+      <li>code and tests (1)</li>
+      <li>dependencies (7)</li>
+      <li>documentation (2)</li>
+      <li>other (3)</li>
+    </ul>
+  </li>
+  <li>kettle-jem-template-20261212-003 - Update the generated Discord notifier workflow to pin sarisia/actions-status-discord v1.17.0.</li>
+</ul>
+
+<h3 id="fixed-1">Fixed</h3>
+
+<ul>
+  <li>
+    <p>kettle-jem-template-20261212-004 - Refresh the appraisal-root lockfile after templating changes direct sibling wiring so release tooling can find the locked nomono bootstrap gem.</p>
+  </li>
+  <li>
+    <p>kettle-jem-template-20261212-005 - Generated <code>Appraisal.root.gemfile</code> now declares <code>gem "nomono"</code> outside the env-gated direct-sibling block (guarded by <code>!respond_to?(:generator_only)</code> and skipped below Ruby 3.2, nomono’s own floor), so Bundler keeps nomono registry-locked in <code>Appraisal.root.gemfile.lock</code> across rewrites in every env while old-Ruby compatibility lanes can still bundle; previously the first plain-env <code>bundle</code> run dropped it and release bootstrap isolation failed with <code>Cannot isolate Gemfile bootstrap "nomono"</code>.</p>
+  </li>
+  <li>
+    <p>kettle-jem-template-20261212-006 - Generated <code>Appraisal.root.gemfile</code> loads <code>gemfiles/modular/templating.gemfile</code> under plain Bundler (<code>bundle check</code>/<code>install</code>/<code>update</code>) when <code>K_JEM_TEMPLATING=true</code> or <code>STRUCTUREDMERGE_DEV</code> is set, not only inside <code>generator_only</code>, so unreleased StructuredMerge siblings resolve outside Appraisal generation.</p>
+  </li>
+  <li>
+    <p>kettle-jem-template-20261213-001 - <code>.gitignore</code> no longer ignores the main <code>Gemfile.lock</code>: templating removes legacy <code>Gemfile.lock</code>, <code>/Gemfile.lock</code>, and <code>**/Gemfile.lock</code> rules, because the lockfile must be committed.</p>
+  </li>
+  <li>
+    <p>kettle-jem-template-20261213-002 - Direct-sibling Gemfile wiring now covers sibling gems checked out in a directory with a different name (for example the <code>ruby-openid</code> gem in <code>ruby-openid2/</code>), passing nomono a <code>subdirs:</code> map, so the family <code>*_DEV</code> variable resolves them locally.</p>
+  </li>
+</ul>
 
 <h2 id="2024---2026-12-12">
 <a href="https://github.com/kettle-dev/token-resolver/compare/v2.0.23...v2.0.24">2.0.24</a> - 2026-12-12</h2>
@@ -176,7 +221,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>kettle-jem-template-20261206-002 - New optional <code>templates.include</code> / <code>templates.exclude</code> config keys layer durable per-project deviations over the template profile’s default entries; both are re-applied on every templating run. Typical use: monorepos that lint at the root can exclude member RuboCop configs (<code>exclude: [.rubocop, .rubocop.yml, .rubocop_rspec.yml]</code>) without the profile sync restoring them.</li>
 </ul>
 
-<h3 id="changed-1">Changed</h3>
+<h3 id="changed-2">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/template: updated 34 project files since the last release:
@@ -194,7 +239,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>kettle-jem-template-20261210-003 - Gated <code>.github/workflows/platforms.yml</code> pull requests (macOS and Windows) on branch names (<code>platforms/*</code>, <code>macos/*</code>, <code>windows/*</code>, <code>feature/release*</code>) or <code>Release </code> PR titles — matching JRuby and TruffleRuby workflows — and documented the branch conventions in <code>CONTRIBUTING.md</code>.</li>
 </ul>
 
-<h3 id="fixed-1">Fixed</h3>
+<h3 id="fixed-2">Fixed</h3>
 
 <ul>
   <li>
@@ -237,7 +282,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>98.48% documented</li>
 </ul>
 
-<h3 id="changed-2">Changed</h3>
+<h3 id="changed-3">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/template: updated 27 project files since the last release:
@@ -263,7 +308,7 @@ guidance on Ruby <code>&gt;= 3.2</code> (and single-threaded CLIs), recommending
   <li>98.48% documented</li>
 </ul>
 
-<h3 id="changed-3">Changed</h3>
+<h3 id="changed-4">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/template: updated 12 project files since the last release:
@@ -288,7 +333,7 @@ convention and the <code>kettle-jem</code>-managed <code>version.rb</code> <code
   <li>98.48% documented</li>
 </ul>
 
-<h3 id="changed-4">Changed</h3>
+<h3 id="changed-5">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/template: updated 4 project files since the last release:
@@ -316,7 +361,7 @@ convention and the <code>kettle-jem</code>-managed <code>version.rb</code> <code
   <li>Selectable <code>parser:</code> option on <code>Token::Resolver::Config</code> (<code>:parslet</code> default, <code>:scanner</code> opt-in compiled <code>Regexp</code> scanner)</li>
 </ul>
 
-<h3 id="changed-5">Changed</h3>
+<h3 id="changed-6">Changed</h3>
 
 <ul>
   <li>Restore PEG (<code>parser: :parslet</code>) as the default backend with zero-copy <code>pre</code>-delimiter byte-index skipping so plain prose is skipped in C while candidate tokens are parsed by Parslet</li>
@@ -342,7 +387,7 @@ schedule, the last release, and <code>rake duel</code> compares local changes, w
 the benchmarks in <code>duel/</code>.</li>
 </ul>
 
-<h3 id="changed-6">Changed</h3>
+<h3 id="changed-7">Changed</h3>
 
 <ul>
   <li>Replace per-character Parslet scanning in <code>Token::Resolver::Document</code> with a compiled <code>Regexp</code> scanner (keeping Parslet as a <code>RegexpError</code> fallback), cutting parse+resolve CPU time by ~100× and allocations by ~80×</li>
@@ -371,7 +416,7 @@ Windows) out of <code>.github/workflows/current.yml</code> into <code>.github/wo
   <li>98.39% documented</li>
 </ul>
 
-<h3 id="changed-7">Changed</h3>
+<h3 id="changed-8">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/template: updated 25 project files since the last release:
@@ -413,7 +458,7 @@ Vulnerability Reporting.</li>
   <li>98.39% documented</li>
 </ul>
 
-<h3 id="changed-8">Changed</h3>
+<h3 id="changed-9">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 17 project files since the last release:
@@ -442,7 +487,7 @@ Vulnerability Reporting.</li>
   <li>98.39% documented</li>
 </ul>
 
-<h3 id="changed-9">Changed</h3>
+<h3 id="changed-10">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 10 project files:
@@ -473,7 +518,7 @@ Vulnerability Reporting.</li>
   <li>98.39% documented</li>
 </ul>
 
-<h3 id="changed-10">Changed</h3>
+<h3 id="changed-11">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 20 project files:
@@ -503,7 +548,7 @@ Vulnerability Reporting.</li>
   <li>98.39% documented</li>
 </ul>
 
-<h3 id="changed-11">Changed</h3>
+<h3 id="changed-12">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 8 project files:
@@ -533,7 +578,7 @@ Vulnerability Reporting.</li>
   <li>98.39% documented</li>
 </ul>
 
-<h3 id="changed-12">Changed</h3>
+<h3 id="changed-13">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 12 project files:
@@ -574,7 +619,7 @@ dependency doesn’t support one or more of this project’s declared<br>
 engine support needs.</li>
 </ul>
 
-<h3 id="changed-13">Changed</h3>
+<h3 id="changed-14">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 12 project files:
@@ -603,7 +648,7 @@ engine support needs.</li>
   <li>98.39% documented</li>
 </ul>
 
-<h3 id="changed-14">Changed</h3>
+<h3 id="changed-15">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 10 project files:
@@ -631,7 +676,7 @@ engine support needs.</li>
   <li>98.39% documented</li>
 </ul>
 
-<h3 id="changed-15">Changed</h3>
+<h3 id="changed-16">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 12 project files:
@@ -662,7 +707,7 @@ engine support needs.</li>
   <li>98.39% documented</li>
 </ul>
 
-<h3 id="fixed-2">Fixed</h3>
+<h3 id="fixed-3">Fixed</h3>
 
 <ul>
   <li>
@@ -685,14 +730,14 @@ preserving comments and trailing commas during template updates.</p>
   <li>96.77% documented</li>
 </ul>
 
-<h3 id="changed-16">Changed</h3>
+<h3 id="changed-17">Changed</h3>
 
 <ul>
   <li>kettle-jem-template-20260801-001 - Generated README gem dashboard links now<br>
 use ClickGems instead of BestGems.</li>
 </ul>
 
-<h3 id="fixed-3">Fixed</h3>
+<h3 id="fixed-4">Fixed</h3>
 
 <ul>
   <li>kettle-jem-template-20260801-002 - Generated RSpec helpers now normalize<br>
@@ -719,7 +764,7 @@ matching Galtzo-hosted asset exists.</li>
 
 <h3 id="added-5">Added</h3>
 
-<h3 id="fixed-4">Fixed</h3>
+<h3 id="fixed-5">Fixed</h3>
 
 <ul>
   <li>kettle-jem-template-20260728-004 - Generated dep-heads workflows now use the<br>
@@ -758,7 +803,7 @@ RSpec helpers provided by <code>kettle-test</code>.</p>
   </li>
 </ul>
 
-<h3 id="changed-17">Changed</h3>
+<h3 id="changed-18">Changed</h3>
 
 <ul>
   <li>kettle-jem-template-20260725-001 - Release pull request branches beginning<br>
@@ -773,7 +818,7 @@ setup-ruby-flash planning and can prepare appraisal-only jobs without<br>
 installing the main Gemfile bundle.</li>
 </ul>
 
-<h3 id="fixed-5">Fixed</h3>
+<h3 id="fixed-6">Fixed</h3>
 
 <ul>
   <li>
@@ -802,7 +847,7 @@ before the test suite starts.</li>
   <li>93.55% documented</li>
 </ul>
 
-<h3 id="changed-18">Changed</h3>
+<h3 id="changed-19">Changed</h3>
 
 <ul>
   <li>
@@ -828,7 +873,7 @@ now include a RubyForum help badge.</li>
   <li>93.55% documented</li>
 </ul>
 
-<h3 id="fixed-6">Fixed</h3>
+<h3 id="fixed-7">Fixed</h3>
 
 <ul>
   <li>Package configured license files in gem release file lists.</li>
@@ -851,13 +896,13 @@ now include a RubyForum help badge.</li>
   <li>Added support for JRuby 10.1 and TruffleRuby 34.0.</li>
 </ul>
 
-<h3 id="changed-19">Changed</h3>
+<h3 id="changed-20">Changed</h3>
 
 <ul>
   <li>Retemplated project metadata and CI/development automation with <code>kettle-jem</code> v7.0.0.</li>
 </ul>
 
-<h3 id="fixed-7">Fixed</h3>
+<h3 id="fixed-8">Fixed</h3>
 
 <ul>
   <li>Corrected OpenCollective funding metadata to use the <code>kettle-dev</code> collective.</li>
@@ -874,7 +919,7 @@ now include a RubyForum help badge.</li>
   <li>93.55% documented</li>
 </ul>
 
-<h3 id="fixed-8">Fixed</h3>
+<h3 id="fixed-9">Fixed</h3>
 
 <ul>
   <li>Updated generated project metadata links to use the migrated <code>kettle-dev</code><br>
@@ -899,7 +944,7 @@ GitHub organization.</li>
 entries generated by the current kettle-jem template.</li>
 </ul>
 
-<h3 id="changed-20">Changed</h3>
+<h3 id="changed-21">Changed</h3>
 
 <ul>
   <li>Refreshed kettle-jem-managed project files, migrated template config to<br>
@@ -907,7 +952,7 @@ entries generated by the current kettle-jem template.</li>
 dependencies including <code>kettle-dev</code> 2.0.6 and <code>nomono</code> 1.0.2.</li>
 </ul>
 
-<h3 id="fixed-9">Fixed</h3>
+<h3 id="fixed-10">Fixed</h3>
 
 <ul>
   <li>Fixed generated documentation URLs that incorrectly pointed at a monorepo<br>
@@ -965,7 +1010,7 @@ dependencies including <code>kettle-dev</code> 2.0.6 and <code>nomono</code> 1.0
 </li>
 </ul>
 
-<h3 id="changed-21">Changed</h3>
+<h3 id="changed-22">Changed</h3>
 
 <ul>
   <li>
@@ -1011,7 +1056,7 @@ dependencies including <code>kettle-dev</code> 2.0.6 and <code>nomono</code> 1.0
 </li>
 </ul>
 
-<h3 id="fixed-10">Fixed</h3>
+<h3 id="fixed-11">Fixed</h3>
 
 <ul>
   <li>
@@ -1084,7 +1129,7 @@ or punctuation in the “segments”.</li>
 raises <code>ArgumentError</code> if a key contains characters that the grammar would never parse.</li>
 </ul>
 
-<h3 id="fixed-11">Fixed</h3>
+<h3 id="fixed-12">Fixed</h3>
 
 <ul>
   <li>
