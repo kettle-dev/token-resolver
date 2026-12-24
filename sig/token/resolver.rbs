@@ -1,6 +1,5 @@
 module Token
   module Resolver
-    # See the writing guide of rbs: https://github.com/ruby/rbs#guides
     module Version
       VERSION: String
     end
